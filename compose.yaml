@@ -1,0 +1,30 @@
+# PostgreSQL for local development (Phase 1).
+# Start:  docker compose up -d
+# Stop:   docker compose down          (data is kept in the named volume)
+# Wipe:   docker compose down -v       (deletes the data too)
+#
+# Values come from server/.env (copy server/.env.example first), with the same
+# defaults as fallback, so Prisma's DATABASE_URL and this container always agree.
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: helpdesk-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-helpdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-helpdesk_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-helpdesk}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Named volume = persistent storage; survives `docker compose down` and restarts.
+      - helpdesk-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-helpdesk} -d ${POSTGRES_DB:-helpdesk}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  helpdesk-pgdata:

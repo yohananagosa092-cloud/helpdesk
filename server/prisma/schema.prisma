@@ -1,0 +1,38 @@
+// Prisma schema – Phase 1: one small initial model (support ticket).
+// The connection string comes from DATABASE_URL (see prisma.config.ts and .env.example).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Status of a support ticket (see project-scope.md)
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+/// Category of a support ticket (see project-scope.md)
+enum TicketCategory {
+  TECHNICAL
+  BILLING
+  ACCOUNT
+  GENERAL
+}
+
+/// A support request opened by a customer.
+model Ticket {
+  id          Int            @id @default(autoincrement())
+  title       String
+  description String
+  status      TicketStatus   @default(OPEN)
+  category    TicketCategory @default(GENERAL)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}

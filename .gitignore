@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment files with real values (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+client/dist/
+
+# Prisma generated client (re-created by `npx prisma generate`)
+server/generated/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
