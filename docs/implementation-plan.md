@@ -10,7 +10,7 @@
 - [x] `compose.yaml` ל־PostgreSQL ב־Docker עם נפח מתמשך, ו־`server/.env.example`.
 - [x] Prisma בשרת: `DATABASE_URL` ממשתנה סביבה, סכמה עם מודל `Ticket`, מיגרציה `init`.
 - [x] קוד בדיקה שכותב רשומת דוגמה וקורא אותה בחזרה (`npm run db:check` ומסך "בדיקת מסד נתונים").
-- [x] Notifier (Agent Notifications) הותקן (`claude-notifications-go` 1.51.5). [ ] צילום התראה – לאחר הפעלה מחדש של Claude Code.
+- [x] Notifier (Agent Notifications) הותקן (`claude-notifications-go` 1.51.5), ואירוע `AskUserQuestion` יצר התראה מתועדת.
 - [x] `CLAUDE.md` עם מבנה הפרויקט ופקודות ההפעלה.
 - [x] מיגרציה, כתיבה, קריאה ושמירה אחרי `docker compose down`/`up` נבדקו בתוך Docker (`scripts/verify-docker.ps1`).
 - [x] הקמה מעותק נקי של המאגר נבדקה (`npm ci`, `prisma generate`, typecheck, build).
