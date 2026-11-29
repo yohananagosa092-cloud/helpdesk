@@ -28,7 +28,7 @@ helpdesk/
 ```bash
 # database
 docker compose --env-file server/.env up -d --wait   # start PostgreSQL (db "helpdesk", port 5432)
-powershell -ExecutionPolicy Bypass -File scriptserify-docker.ps1   # full Docker + Prisma check
+powershell -ExecutionPolicy Bypass -File scripts/verify-docker.ps1   # full Docker + Prisma check
 docker compose down                  # stop, keep data
 
 # server (cd server)
