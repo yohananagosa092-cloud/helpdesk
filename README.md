@@ -80,7 +80,7 @@ npm run dev                     # http://localhost:5173
 
 אירועים נתמכים: סיום משימה (Stop hook), שאלה למשתמש, בקשת הרשאה (`Notification(permission_prompt)`), שגיאת API.
 
-האירוע שנבדק: **סיום משימה** – ביקשנו מ־Claude Code לערוך קובץ, ובסיום התור התקבלה התראת "Task Complete" בשולחן העבודה של Windows. צילום המסך: `docs/notifier-screenshot.png` (ראו "תקלות ידועות").
+האירוע לבדיקה: **סיום משימה** – מבקשים מ־Claude Code לערוך קובץ, ובסיום התור אמורה להופיע התראת "Task Complete" בשולחן העבודה של Windows. הצילום יישמר ב־`docs/notifier-screenshot.png` (טרם בוצע, ראו "תקלות ידועות").
 
 ## בדיקות לפני הגשה
 | # | בדיקה | תוצאה |
