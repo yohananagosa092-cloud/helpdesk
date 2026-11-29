@@ -83,14 +83,25 @@ npm run dev                     # http://localhost:5173
 ## Notifier (Agent Notifications)
 הכלי: [777genius/agent-notifications](https://github.com/777genius/agent-notifications) – התראות שולחן עבודה ל־Claude Code (Windows/macOS/Linux).
 
-התקנה (מתוך הצ'אט של Claude Code, לא מהטרמינל):
-```text
-/plugin marketplace add 777genius/agent-notifications
-/plugin install claude-notifications-go@claude-notifications-go
-```
-לאחר מכן מפעילים מחדש את Claude Code ומריצים `/claude-notifications-go:init` להורדת הקובץ הבינארי (אפשר גם `/claude-notifications-go:settings` לצלילים).
+**מה הותקן:** התוסף `claude-notifications-go` גרסה 1.51.5 (השם הטכני של Agent Notifications ב־Claude Code).
 
-אירועים נתמכים: סיום משימה (Stop hook), שאלה למשתמש, בקשת הרשאה (`Notification(permission_prompt)`), שגיאת API.
+**התקנה שבוצעה בפועל (PowerShell ב־Windows):**
+```powershell
+& "$env:USERPROFILE\.local\bin\claude.exe" plugin marketplace add 777genius/agent-notifications
+& "$env:USERPROFILE\.local\bin\claude.exe" plugin install claude-notifications-go@claude-notifications-go
+```
+הנתיב המלא נדרש כי `claude` לא היה מוגדר ב־PATH של הטרמינל. אפשר גם מתוך הצ'אט של Claude Code עם `/plugin marketplace add ...` ו־`/plugin install ...`.
+
+**הפעלה:** מפעילים מחדש את Claude Code (ה־hooks נטענים בתחילת שיחה), ואז מריצים בצ'אט `/claude-notifications-go:init` כדי להוריד את הקובץ הבינארי ל־Windows. הגדרות וצלילים: `/claude-notifications-go:settings`.
+
+**איך זה עובד:** התוסף נרשם ל־hooks של Claude Code ומציג התראת Windows כשאחד מהם מופעל.
+
+| אירוע ב־Claude Code | ה־hook | ההתראה |
+|---|---|---|
+| סיום משימה שבה נערכו קבצים | `Stop` | ✅ Task Complete |
+| בקשת אישור להרצת כלי | `Notification` (`permission_prompt`) | 🔐 Permission Request |
+| שאלה למשתמש או תוכנית לאישור | `PreToolUse` (`AskUserQuestion`, `ExitPlanMode`) | ❓ Question / 📋 Plan Ready |
+| שגיאת API | `Stop` | 🔴 API Error |
 
 האירוע לבדיקה: **סיום משימה** – מבקשים מ־Claude Code לערוך קובץ, ובסיום התור אמורה להופיע התראת "Task Complete" בשולחן העבודה של Windows. הצילום יישמר ב־`docs/notifier-screenshot.png` (טרם בוצע, ראו "תקלות ידועות").
 
@@ -142,6 +153,6 @@ DB CHECK PASSED
 **הנימוק:** בגרסת RC ה־API עשוי להשתנות, והתיעוד וההדרכות לא תואמים לה. בנוסף, `prisma init` יצר תיקיות `.agents/`, `.windsurf/` ו־`skills-lock.json` שאינן שייכות לפרויקט, והסרנו אותן.
 
 ## תקלות ידועות / רכיבים שטרם הושלמו
-- **Notifier**: ההתקנה מתבצעת מתוך הצ'אט של Claude Code (הפקודות בסעיף Notifier). צילום ההתראה יתווסף ל־`docs/notifier-screenshot.png` לאחר ההתקנה.
+- **Notifier**: התוסף מותקן ומופעל. צילום ההתראה יתווסף ל־`docs/notifier-screenshot.png` אחרי הפעלה מחדש של Claude Code.
 - **Docker ב־Windows** דורש WSL 2. במחשב הפיתוח הותקן WSL (`wsl --install`) לפני הרצת המכל.
 - **שלושת קובצי הבסיס** (`docs/*.md`) שוחזרו מתיאור המטלה כי לא היו מצורפים; אם קיימים המקוריים, יש להחליפם.
