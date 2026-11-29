@@ -109,7 +109,11 @@ cd C:\Users\yohan\helpdesk
 '{"session_id":"helpdesk-notifier-test","hook_event_name":"PreToolUse","tool_name":"AskUserQuestion","tool_input":{"questions":[{"question":"Helpdesk: Notifier test"}]},"cwd":"C:/Users/yohan/helpdesk"}' | & "$env:USERPROFILE\.claude\plugins\cache\claude-notifications-go\claude-notifications-go\1.51.5\bin\claude-notifications-windows-amd64.exe" handle-hook PreToolUse
 ```
 
-**התוצאה:** הכלי שלח התראת Windows בשם "❓ Helpdesk: Notifier test" והשמיע את צליל השאלה. ההתראה נכנסה למרכז ההודעות של Windows (Win+N). מתוך היומן של הכלי:
+**התוצאה:** הכלי שלח התראת Windows בשם "❓ Helpdesk: Notifier test" והשמיע את צליל השאלה. ההתראה נכנסה למרכז ההודעות של Windows (Win+N):
+
+![התראת ה־Notifier במרכז ההודעות של Windows](docs/notifier-screenshot.png)
+
+מתוך היומן של הכלי:
 ```text
 Question NOT suppressed (cooldown check passed)
 Session name: bold helpdesk, git branch: main, folder: helpdesk
@@ -125,7 +129,7 @@ Detached sound process spawned: ... sounds\question.mp3
 | 1 | הלקוח והשרת פועלים וקריאה מהלקוח לשרת מחזירה תשובה | ✅ נבדק בדפדפן: מסך הפתיחה מציג "השרת ענה: ok (helpdesk-server)". צילום: `docs/screenshots/01-client-home-calls-server.jpg` |
 | 2 | מסד הנתונים פועל ב־Docker, נגיש לשרת ושומר נתונים אחרי הפעלה מחדש | ✅ המכל `helpdesk-db` (`postgres:17-alpine`) עלה במצב healthy. אחרי `docker compose down` ו־`up` מחדש המונה המשיך מ־1 ל־2, והשרת הרץ המשיך לכתוב למסד (רשומות 3 ו־4). פלט: `docs/test-results/docker-check.txt`, `docs/test-results/docker-run.txt` |
 | 3 | המיגרציה פועלת ו־Prisma שומר וקורא רשומה | ✅ `prisma migrate deploy` החיל את `20261129200000_init` על המסד ב־Docker, ו־`npm run db:check` הסתיים ב־`DB CHECK PASSED`. הטבלה נבדקה גם עם `psql` בתוך המכל. צילום מהלקוח: `docs/screenshots/02-client-db-check.jpg` |
-| 4 | Notifier מותקן ומציג התראה | ✅ `claude-notifications-go` 1.51.5 מותקן ומופעל. אירוע `AskUserQuestion` יצר התראת Windows "❓ Helpdesk: Notifier test" עם צליל. יומן: `docs/test-results/notifier-log.txt` |
+| 4 | Notifier מותקן ומציג התראה | ✅ `claude-notifications-go` 1.51.5 מותקן ומופעל. אירוע `AskUserQuestion` יצר התראת Windows "❓ Helpdesk: Notifier test" עם צליל. צילום: `docs/notifier-screenshot.png`, יומן: `docs/test-results/notifier-log.txt` |
 | 5 | הקמה מעותק נקי לפי ההוראות | ✅ המאגר שוכפל מחדש מ־GitHub לתיקייה ריקה: `npm ci` בשני הפרויקטים, `prisma generate`, בדיקת טיפוסים בשרת ו־`npm run build` בלקוח עברו בלי שגיאות. לא נמצא במאגר אף קובץ `.env`. בדיקת Docker מלאה בפקודה אחת: `scripts/verify-docker.ps1` |
 
 ### צילומי מסך
