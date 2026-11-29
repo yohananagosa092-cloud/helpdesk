@@ -7,12 +7,13 @@
 - [x] לקוח React + TypeScript (Vite) עם Tailwind CSS ו־React Router.
 - [x] שרת Node.js + Express + TypeScript.
 - [x] מסך פתיחה בלקוח וקריאה פשוטה לשרת (`GET /api/health`) שמציגה תשובה.
-- [x] `compose.yaml` ל־PostgreSQL ב־Docker עם נפח מתמשך, ו־`server/.env.example`.
+- [x] `compose.yaml` ל־PostgreSQL ב־Docker עם נפח מתמשך, ו־`server/.env.example` (נכתבו; הרצה ב־Docker ראו למטה).
 - [x] Prisma בשרת: `DATABASE_URL` ממשתנה סביבה, סכמה עם מודל `Ticket`, מיגרציה `init`.
 - [x] קוד בדיקה שכותב רשומת דוגמה וקורא אותה בחזרה (`npm run db:check` ומסך "בדיקת מסד נתונים").
-- [x] Notifier (Agent Notifications) מותקן ומחובר ל־Claude Code – ראו README.
+- [ ] Notifier (Agent Notifications) – הוראות ההתקנה ב־README; התקנה וצילום התראה נותרו.
 - [x] `CLAUDE.md` עם מבנה הפרויקט ופקודות ההפעלה.
-- [ ] בדיקת ריצה מלאה מול Docker במחשב ההגשה (ראו "תקלות ידועות" ב־README).
+- [x] מיגרציה, כתיבה, קריאה ושמירה אחרי הפעלה מחדש נבדקו מול PostgreSQL מקומי.
+- [ ] אותה בדיקה בתוך Docker (`scripts/verify-docker.ps1`) – ממתינה להתקנת WSL והפעלה מחדש.
 
 ## Phase 2 – Authentication & Roles
 - הרשמה והתחברות (סיסמה מוצפנת, JWT/Session).

@@ -1,0 +1,38 @@
+## The PostgreSQL server was stopped (pg_ctl stop -m fast) and started again on the same data folder.
+## Ticket ids continue from the earlier run, so the earlier rows were kept.
+
+## npm run db:check (after restart)
+
+> helpdesk-server@1.0.0 db:check
+> tsx src/db-check.ts
+
+Connecting to PostgreSQL through Prisma…
+
+✔ Wrote ticket:
+{
+  id: 4,
+  title: 'פנייה לדוגמה – בדיקת חיבור',
+  description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
+  status: 'OPEN',
+  category: 'TECHNICAL',
+  createdAt: 2026-11-29T21:25:16.680Z,
+  updatedAt: 2026-11-29T21:25:16.680Z
+}
+
+✔ Read it back:
+{
+  id: 4,
+  title: 'פנייה לדוגמה – בדיקת חיבור',
+  description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
+  status: 'OPEN',
+  category: 'TECHNICAL',
+  createdAt: 2026-11-29T21:25:16.680Z,
+  updatedAt: 2026-11-29T21:25:16.680Z
+}
+
+Tickets in the database now: 4
+
+DB CHECK PASSED
+
+## GET /api/tickets (ids only)
+"id":4 "id":3 "id":2 "id":1 

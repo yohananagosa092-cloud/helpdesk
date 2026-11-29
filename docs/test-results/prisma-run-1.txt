@@ -1,0 +1,60 @@
+## npx prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "helpdesk", schema "public" at "localhost:5433"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261129200000_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129200000_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+## npx prisma migrate status
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "helpdesk", schema "public" at "localhost:5433"
+
+1 migration found in prisma/migrations
+
+Database schema is up to date!
+
+## npm run db:check (run 1)
+
+> helpdesk-server@1.0.0 db:check
+> tsx src/db-check.ts
+
+Connecting to PostgreSQL through Prisma…
+
+✔ Wrote ticket:
+{
+  id: 1,
+  title: 'פנייה לדוגמה – בדיקת חיבור',
+  description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
+  status: 'OPEN',
+  category: 'TECHNICAL',
+  createdAt: 2026-11-29T21:20:35.749Z,
+  updatedAt: 2026-11-29T21:20:35.749Z
+}
+
+✔ Read it back:
+{
+  id: 1,
+  title: 'פנייה לדוגמה – בדיקת חיבור',
+  description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
+  status: 'OPEN',
+  category: 'TECHNICAL',
+  createdAt: 2026-11-29T21:20:35.749Z,
+  updatedAt: 2026-11-29T21:20:35.749Z
+}
+
+Tickets in the database now: 1
+
+DB CHECK PASSED
