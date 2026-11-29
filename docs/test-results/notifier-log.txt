@@ -1,0 +1,24 @@
+# Notifier (Agent Notifications / claude-notifications-go v1.51.5) - test event log
+# Event: PreToolUse / AskUserQuestion (a supported Claude Code event), sent to the hook handler from PowerShell:
+#   '{"session_id":"helpdesk-notifier-test","hook_event_name":"PreToolUse","tool_name":"AskUserQuestion",...}' | claude-notifications-windows-amd64.exe handle-hook PreToolUse
+# Source: <plugin>/notification-debug.log
+
+[2026-11-30 00:39:05] [DEBUG] PID:58964: === Hook triggered: PreToolUse ===
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Hook data: session=helpdesk-notifier-test, transcript=, tool=AskUserQuestion
+[2026-11-30 00:39:05] [DEBUG] PID:58964: PreToolUse: tool_name='AskUserQuestion'
+[2026-11-30 00:39:05] [DEBUG] PID:58964: PreToolUse: session state written (tool=AskUserQuestion)
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Lock acquired, proceeding with notification
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Checking question cooldown: cooldownSeconds=7
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Session state: lastNotificationTime=0, lastNotificationStatus=
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Question NOT suppressed (cooldown check passed)
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Session name: bold helpdesk, git branch: main, folder: helpdesk
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Webhook notification disabled for status: question
+[2026-11-30 00:39:05] [DEBUG] PID:58964: terminal bell: delivered to parent console
+[2026-11-30 00:39:05] [DEBUG] PID:58964: Windows toast click-to-focus target: {HWND:5448744 PID:75320 Title:‪Claude‬ Folder:helpdesk WarpURL:}
+[2026-11-30 00:39:06] [DEBUG] PID:58964: Desktop notification sent via Windows click-to-focus: title=❓ Helpdesk: Notifier test
+[2026-11-30 00:39:06] [DEBUG] PID:58964: Detached sound process spawned: pid=64488 sound=C:\Users\yohan\.claude\plugins\cache\claude-notifications-go\claude-notifications-go\1.51.5\sounds\question.mp3
+[2026-11-30 00:39:06] [DEBUG] PID:58964: === Hook completed: PreToolUse ===
+[2026-11-30 00:39:06] [INFO] PID:58964: Shutting down webhook sender...
+[2026-11-30 00:39:06] [INFO] PID:58964: All webhook requests completed
+[2026-11-30 00:39:07] [DEBUG] play-sound pid=64488: starting: sound=C:\Users\yohan\.claude\plugins\cache\claude-notifications-go\claude-notifications-go\1.51.5\sounds\question.mp3 volume=1.00 device=""
+[2026-11-30 00:39:09] [DEBUG] play-sound pid=64488: finished: sound=C:\Users\yohan\.claude\plugins\cache\claude-notifications-go\claude-notifications-go\1.51.5\sounds\question.mp3
