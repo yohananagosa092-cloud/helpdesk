@@ -19,14 +19,16 @@ helpdesk/
 │   ├── prisma.config.ts    Prisma 7 config (datasource url from env)
 │   └── .env.example        copy to .env (never commit .env)
 ├── compose.yaml            PostgreSQL 17 in Docker, named volume helpdesk-pgdata
-├── docs/                   project-scope.md, tech-stack.md, implementation-plan.md
+├── docs/                   project-scope.md, tech-stack.md, implementation-plan.md, screenshots/, test-results/
+├── scripts/verify-docker.ps1  full Docker + migration + write/read + restart check
 └── README.md               setup, run commands, submission checks
 ```
 
 ## Commands
 ```bash
 # database
-docker compose up -d                 # start PostgreSQL (db "helpdesk", port 5432)
+docker compose --env-file server/.env up -d --wait   # start PostgreSQL (db "helpdesk", port 5432)
+powershell -ExecutionPolicy Bypass -File scriptserify-docker.ps1   # full Docker + Prisma check
 docker compose down                  # stop, keep data
 
 # server (cd server)

@@ -23,6 +23,7 @@ if (-not (Test-Path "server\.env")) { Copy-Item "server\.env.example" "server\.e
   "## npm run db:check (after restart - ticket count must keep growing)"; npm run db:check
   Set-Location $root
   "## docker volume ls"; docker volume ls --filter name=helpdesk
-} 2>&1 | Tee-Object -FilePath $out
+} 2>&1 | ForEach-Object { "$_" } | Tee-Object -Variable log
+$log | Out-File -FilePath $out -Encoding utf8
 
 "Saved to $out"

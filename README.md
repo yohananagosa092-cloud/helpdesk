@@ -20,19 +20,19 @@ CLAUDE.md    מבנה הפרויקט ופקודות ההפעלה עבור Claude
 |---|---|
 | Node.js | 24.19 |
 | npm | 11.17 |
-| Docker Desktop | Docker 29.9 (Docker Compose v2) |
+| Docker Desktop | Docker Engine 29.9.3, Docker Compose 5.7.1 (על WSL 2) |
 | Git | 2.55 |
 
 ספריות עיקריות: React 19.3, Vite 8.4, Tailwind CSS 4.3, React Router 8.5, Express 5.3, Prisma 7.10, PostgreSQL 17 (`postgres:17-alpine`). קובצי הנעילה: `client/package-lock.json`, `server/package-lock.json`.
 
 ## הפעלה מעותק נקי
 ```bash
-git clone <repo-url> helpdesk
+git clone https://github.com/yohananagosa092-cloud/helpdesk.git
 cd helpdesk
 
 # 1) מסד הנתונים ב-Docker
 cp server/.env.example server/.env
-docker compose up -d            # יוצר מסד בשם helpdesk, פורט 5432, נפח helpdesk-pgdata
+docker compose --env-file server/.env up -d --wait   # מסד helpdesk, פורט 5432, נפח helpdesk-pgdata
 
 # 2) שרת
 cd server
@@ -63,6 +63,18 @@ npm run dev                     # http://localhost:5173
 
 בדיקת שמירת נתונים: הריצו `npm run db:check` פעמיים עם `docker compose down` ו־`docker compose up -d` ביניהן – המונה `Tickets in the database now` ממשיך לעלות, כלומר הרשומה הקודמת נשמרה.
 
+## תפקיד כל רכיב
+| רכיב | תפקיד |
+|---|---|
+| `client/` (React + Vite) | הממשק בדפדפן. Vite מריץ את שרת הפיתוח בפורט 5173 ומעביר כל בקשה ל־`/api` לשרת (proxy), כך שאין בעיית CORS. |
+| Tailwind CSS | עיצוב בעזרת מחלקות מוכנות ישירות ב־JSX. |
+| React Router | ניווט בין המסכים `/` ו־`/db-check` בלי טעינה מחדש של הדף. |
+| `server/` (Express) | שרת ה־API בפורט 3000. מקבל בקשות מהלקוח ומדבר עם מסד הנתונים. |
+| Prisma | שכבת הגישה למסד: הסכמה מגדירה את הטבלאות, המיגרציה יוצרת אותן, ו־Prisma Client נותן פונקציות מוקלדות כמו `prisma.ticket.create`. |
+| PostgreSQL ב־Docker | מסד הנתונים עצמו. רץ במכל לפי `compose.yaml`, והנתונים נשמרים בנפח `helpdesk-pgdata` ולכן לא נמחקים כשהמכל נעצר. |
+| `.env` / `.env.example` | פרטי החיבור והסיסמה. `.env` נשאר רק במחשב (ב־`.gitignore`), ו־`.env.example` במאגר עם ערכי דוגמה. |
+| Notifier | כלי עזר למפתח: התראה בשולחן העבודה כש־Claude Code מסיים משימה או מחכה לאישור. |
+
 ## Prisma
 - סכמה: `server/prisma/schema.prisma` – מודל `Ticket` עם `TicketStatus` ו־`TicketCategory`.
 - מיגרציה: `server/prisma/migrations/20261129200000_init/migration.sql` (נוצרה עם `prisma migrate diff --from-empty --to-schema`).
@@ -86,34 +98,50 @@ npm run dev                     # http://localhost:5173
 | # | בדיקה | תוצאה |
 |---|---|---|
 | 1 | הלקוח והשרת פועלים וקריאה מהלקוח לשרת מחזירה תשובה | ✅ נבדק בדפדפן: מסך הפתיחה מציג "השרת ענה: ok (helpdesk-server)". צילום: `docs/screenshots/01-client-home-calls-server.jpg` |
-| 2 | מסד הנתונים נגיש לשרת ושומר נתונים אחרי הפעלה מחדש | ✅ נבדק מול PostgreSQL מקומי עם אותם משתמש, סיסמה ושם מסד (`helpdesk`): אחרי עצירה והפעלה מחדש המונה המשיך מ־1 ל־4. ⚠️ הריצה בתוך Docker עצמו ממתינה להפעלה מחדש של המחשב (ראו תקלות ידועות) |
-| 3 | המיגרציה פועלת ו־Prisma שומר וקורא רשומה | ✅ `prisma migrate deploy` החיל את המיגרציה `init`, ו־`npm run db:check` הסתיים ב־`DB CHECK PASSED`. פלט מלא: `docs/test-results/prisma-run-1.txt`, `docs/test-results/prisma-run-2-after-restart.txt`. צילום מהלקוח: `docs/screenshots/02-client-db-check.jpg` |
-| 4 | Notifier מותקן ומציג התראה | ⚠️ הוראות ההתקנה והאירוע מתועדים למעלה; צילום ההתראה יצורף ל־`docs/notifier-screenshot.png` |
-| 5 | הקמה מעותק נקי לפי ההוראות | ✅ ההוראות למעלה הן הפקודות שהורצו בפועל; לבדיקת Docker מלאה בפקודה אחת: `scripts/verify-docker.ps1` |
+| 2 | מסד הנתונים פועל ב־Docker, נגיש לשרת ושומר נתונים אחרי הפעלה מחדש | ✅ המכל `helpdesk-db` (`postgres:17-alpine`) עלה במצב healthy. אחרי `docker compose down` ו־`up` מחדש המונה המשיך מ־1 ל־2, והשרת הרץ המשיך לכתוב למסד (רשומות 3 ו־4). פלט: `docs/test-results/docker-check.txt`, `docs/test-results/docker-run.txt` |
+| 3 | המיגרציה פועלת ו־Prisma שומר וקורא רשומה | ✅ `prisma migrate deploy` החיל את `20261129200000_init` על המסד ב־Docker, ו־`npm run db:check` הסתיים ב־`DB CHECK PASSED`. הטבלה נבדקה גם עם `psql` בתוך המכל. צילום מהלקוח: `docs/screenshots/02-client-db-check.jpg` |
+| 4 | Notifier מותקן ומציג התראה | ⚠️ ראו "תקלות ידועות" |
+| 5 | הקמה מעותק נקי לפי ההוראות | ✅ המאגר שוכפל מחדש מ־GitHub לתיקייה ריקה: `npm ci` בשני הפרויקטים, `prisma generate`, בדיקת טיפוסים בשרת ו־`npm run build` בלקוח עברו בלי שגיאות. לא נמצא במאגר אף קובץ `.env`. בדיקת Docker מלאה בפקודה אחת: `scripts/verify-docker.ps1` |
 
 ### צילומי מסך
 ![מסך הפתיחה – קריאה לשרת](docs/screenshots/01-client-home-calls-server.jpg)
 
 ![בדיקת מסד הנתונים – כתיבה וקריאה דרך Prisma](docs/screenshots/02-client-db-check.jpg)
 
-### פלט בדיקת Prisma (מקוצר)
+### פלט בדיקת Docker ו־Prisma (מקוצר, מתוך `scripts/verify-docker.ps1`)
 ```text
-1 migration found in prisma/migrations
-✔ Wrote ticket:   { id: 1, title: 'פנייה לדוגמה – בדיקת חיבור', status: 'OPEN', category: 'TECHNICAL', ... }
-✔ Read it back:   { id: 1, title: 'פנייה לדוגמה – בדיקת חיבור', status: 'OPEN', category: 'TECHNICAL', ... }
+Volume helpdesk_helpdesk-pgdata Created
+Container helpdesk-db Healthy
+Applying migration `20261129200000_init`
+All migrations have been successfully applied.
 Tickets in the database now: 1
 DB CHECK PASSED
---- אחרי עצירה והפעלה מחדש של המסד ---
-Tickets in the database now: 4
+## docker compose down  (container removed, volume kept)
+Container helpdesk-db Removed
+Container helpdesk-db Healthy
+Tickets in the database now: 2
 DB CHECK PASSED
 ```
 
+שורות הטבלה בתוך המכל (`docker exec helpdesk-db psql -U helpdesk -d helpdesk`):
+```text
+ id |           title            | status | category  |        createdAt
+----+----------------------------+--------+-----------+-------------------------
+  1 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL | 2026-11-29 21:44:00.539
+  2 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL | 2026-11-29 21:44:11.915
+```
+
 ## דוגמה לביקורת על הצעת הסוכן
-Claude Code הציע להתקין את גרסת ברירת המחדל של Prisma (`npm install prisma`), שהיא כיום `8.0.0-rc` – גרסת מועמד (release candidate) לא יציבה.
+**דוגמה 1 – טענה לא נכונה בתיעוד.** בטיוטה הראשונה של README, Claude Code כתב שההתראה של ה־Notifier "התקבלה" ושצילום המסך מצורף, עוד לפני שהכלי הותקן בכלל.
+**מה בדקנו:** השווינו מול המצב בפועל: התוסף לא הופיע ברשימת התוספים, והקובץ `docs/notifier-screenshot.png` לא היה קיים.
+**מה תיקנו:** שינינו את הניסוח לתיאור של מה שצריך לקרות ולא של מה שקרה, וסימנו את הסעיף כלא גמור (commit `471d06e`).
+**הנימוק:** תיעוד שמדווח על בדיקה שלא בוצעה מטעה את הבודק, ולכן כל שורה בטבלת הבדיקות מבוססת רק על פלט שנשמר ב־`docs/test-results`.
+
+**דוגמה 2 – בחירת גרסה.** ההתקנה הראשונית של Prisma הייתה מביאה את `8.0.0-rc`, גרסת מועמד לא יציבה.
 **מה תיקנו:** נעלנו ל־`prisma@7` ו־`@prisma/client@7` (7.10.1, הגרסה היציבה האחרונה).
-**הנימוק:** פרויקט לימודי צריך גרסה יציבה ומתועדת; ב־RC ה־API עשוי להשתנות וההנחיות באינטרנט לא תואמות. בנוסף, `prisma init` יצר תיקיות `.agents/`, `.windsurf/` ו־`skills-lock.json` שאינן שייכות לפרויקט – הסרנו אותן מהמאגר.
+**הנימוק:** בגרסת RC ה־API עשוי להשתנות, והתיעוד וההדרכות לא תואמים לה. בנוסף, `prisma init` יצר תיקיות `.agents/`, `.windsurf/` ו־`skills-lock.json` שאינן שייכות לפרויקט, והסרנו אותן.
 
 ## תקלות ידועות / רכיבים שטרם הושלמו
-- **Docker**: Docker Desktop 29.9.3 הותקן, אך המנוע עדיין לא עולה ("Docker Desktop is unable to start") כי WSL 2 לא מותקן במחשב. נדרש: `wsl --install` בחלון PowerShell כמנהל, הפעלה מחדש של המחשב, ואז `scripts/verify-docker.ps1`. עד אז בדיקות המסד, המיגרציה והשמירה אחרי הפעלה מחדש הורצו מול PostgreSQL מקומי עם אותן הגדרות חיבור. גרסת המסד המקומי (19) שונה מזו שב־`compose.yaml` (17).
-- **Notifier**: הוראות ההתקנה מתועדות; צילום המסך של ההתראה יתווסף ל־`docs/notifier-screenshot.png`.
+- **Notifier**: ההתקנה מתבצעת מתוך הצ'אט של Claude Code (הפקודות בסעיף Notifier). צילום ההתראה יתווסף ל־`docs/notifier-screenshot.png` לאחר ההתקנה.
+- **Docker ב־Windows** דורש WSL 2. במחשב הפיתוח הותקן WSL (`wsl --install`) לפני הרצת המכל.
 - **שלושת קובצי הבסיס** (`docs/*.md`) שוחזרו מתיאור המטלה כי לא היו מצורפים; אם קיימים המקוריים, יש להחליפם.
