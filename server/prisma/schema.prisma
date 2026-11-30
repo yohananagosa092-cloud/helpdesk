@@ -10,29 +10,27 @@ datasource db {
   provider = "postgresql"
 }
 
-/// Status of a support ticket (see project-scope.md)
+/// Ticket statuses from project-scope.md: Open, Resolved, Closed
 enum TicketStatus {
   OPEN
-  IN_PROGRESS
   RESOLVED
   CLOSED
 }
 
-/// Category of a support ticket (see project-scope.md)
+/// Ticket categories from project-scope.md: General Question, Technical Question, Refund Request
 enum TicketCategory {
-  TECHNICAL
-  BILLING
-  ACCOUNT
-  GENERAL
+  GENERAL_QUESTION
+  TECHNICAL_QUESTION
+  REFUND_REQUEST
 }
 
-/// A support request opened by a customer.
+/// A support ticket (created from an incoming support email in later phases).
 model Ticket {
   id          Int            @id @default(autoincrement())
   title       String
   description String
   status      TicketStatus   @default(OPEN)
-  category    TicketCategory @default(GENERAL)
+  category    TicketCategory @default(GENERAL_QUESTION)
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
 }

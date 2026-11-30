@@ -1,4 +1,4 @@
-# Docker check – 2026-11-29 23:44
+# Docker check – 2026-11-30 13:10
 
 ## docker --version
 Docker version 29.9.3, build 5457199
@@ -12,34 +12,32 @@ helpdesk-db   postgres:17-alpine   "docker-entrypoint.s…"   db        20 secon
 DRIVER    VOLUME NAME
 local     helpdesk_helpdesk-pgdata
 
-## docker image ls postgres
-postgres:17-alpine  424MB
-
-## Rows in the Ticket table (psql inside the container)
- id |           title            | status | category  |        createdAt        
-----+----------------------------+--------+-----------+-------------------------
-  1 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL | 2026-11-29 21:44:00.539
-  2 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL | 2026-11-29 21:44:11.915
+## Applied migrations (psql inside the container)
+           migration_name           |          finished_at          
+------------------------------------+-------------------------------
+ 20261129200000_init                | 2026-11-29 21:43:58.550089+00
+ 20261130000000_match_project_scope | 2026-11-30 11:09:06.605771+00
 (2 rows)
 
-
-## Applied migrations
-   migration_name    |          finished_at          
----------------------+-------------------------------
- 20261129200000_init | 2026-11-29 21:43:58.550089+00
-(1 row)
-
+## Rows in the Ticket table
+ id |           title            | status |      category      |        createdAt        
+----+----------------------------+--------+--------------------+-------------------------
+  1 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-29 21:44:00.539
+  2 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-29 21:44:11.915
+  3 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-29 21:44:50.142
+  4 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-29 21:45:05.558
+  5 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-30 11:10:18.107
+  6 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-30 11:10:30.681
+(6 rows)
 
 ## Full script run (scripts/verify-docker.ps1), key lines – full log in docker-run.txt
-Volume helpdesk_helpdesk-pgdata Creating 
-Volume helpdesk_helpdesk-pgdata Created 
 Container helpdesk-db Healthy 
-Applying migration `20261129200000_init`
-All migrations have been successfully applied.
-Tickets in the database now: 1
+2 migrations found in prisma/migrations
+No pending migrations to apply.
+Tickets in the database now: 5
 DB CHECK PASSED
 ## docker compose down  (container removed, volume kept)
 Container helpdesk-db Removed 
 Container helpdesk-db Healthy 
-Tickets in the database now: 2
+Tickets in the database now: 6
 DB CHECK PASSED

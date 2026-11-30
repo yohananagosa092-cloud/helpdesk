@@ -10,7 +10,8 @@
 client/      לקוח React + TypeScript (Vite, Tailwind CSS, React Router)
 server/      שרת Node.js + Express + TypeScript + Prisma
 compose.yaml PostgreSQL 17 ב־Docker עם נפח אחסון מתמשך
-docs/        project-scope.md, tech-stack.md, implementation-plan.md, צילומי מסך ותוצאות בדיקה
+project-scope.md, tech-stack.md, implementation-plan.md   שלושת קובצי הבסיס של המטלה
+docs/        צילומי מסך ותוצאות בדיקה
 scripts/     verify-docker.ps1 – בדיקת Docker מלאה בפקודה אחת
 CLAUDE.md    מבנה הפרויקט ופקודות ההפעלה עבור Claude Code
 ```
@@ -51,7 +52,7 @@ npm run dev                     # http://localhost:5173
 ## כתובות
 | רכיב | כתובת |
 |---|---|
-| לקוח | http://localhost:5173 (מסך פתיחה) , http://localhost:5173/db-check (בדיקת מסד) |
+| לקוח | http://localhost:5173 (מסך פתיחה) , http://localhost:5173/db-check (בדיקת מסד; עם `?run=1` הבדיקה רצה מיד בטעינה) |
 | שרת | http://localhost:3000/api/health , `POST /api/db-check` , `GET /api/tickets` |
 | PostgreSQL | `localhost:5432`, מסד `helpdesk`, משתמש `helpdesk`, סיסמה ב־`server/.env` |
 
@@ -76,8 +77,13 @@ npm run dev                     # http://localhost:5173
 | Notifier | כלי עזר למפתח: התראה בשולחן העבודה כש־Claude Code מסיים משימה או מחכה לאישור. |
 
 ## Prisma
-- סכמה: `server/prisma/schema.prisma` – מודל `Ticket` עם `TicketStatus` ו־`TicketCategory`.
-- מיגרציה: `server/prisma/migrations/20261129200000_init/migration.sql` (נוצרה עם `prisma migrate diff --from-empty --to-schema`).
+- סכמה: `server/prisma/schema.prisma` – מודל `Ticket` עם הסטטוסים והקטגוריות מתוך `project-scope.md`:
+  - `TicketStatus`: `OPEN`, `RESOLVED`, `CLOSED`
+  - `TicketCategory`: `GENERAL_QUESTION`, `TECHNICAL_QUESTION`, `REFUND_REQUEST`
+- מיגרציות:
+  - `server/prisma/migrations/20261129200000_init` – יצירת הטבלה `Ticket` (נוצרה עם `prisma migrate diff --from-empty --to-schema`).
+  - `server/prisma/migrations/20261130000000_match_project_scope` – התאמת הסטטוסים והקטגוריות לקובץ `project-scope.md`, עם המרת השורות הקיימות לערכים החדשים.
+- בדיקת סטייה: `npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code` מחזיר "No difference detected", כלומר המסד זהה לסכמה.
 - קוד הבדיקה: `server/src/db-check.ts` (מריצים `npm run db:check`) ו־`server/src/tickets.ts`; אותו קוד מופעל גם מהמסך "בדיקת מסד נתונים" בלקוח.
 
 ## Notifier (Agent Notifications)
@@ -126,38 +132,45 @@ Detached sound process spawned: ... sounds\question.mp3
 ## בדיקות לפני הגשה
 | # | בדיקה | תוצאה |
 |---|---|---|
-| 1 | הלקוח והשרת פועלים וקריאה מהלקוח לשרת מחזירה תשובה | ✅ נבדק בדפדפן: מסך הפתיחה מציג "השרת ענה: ok (helpdesk-server)". צילום: `docs/screenshots/01-client-home-calls-server.jpg` |
-| 2 | מסד הנתונים פועל ב־Docker, נגיש לשרת ושומר נתונים אחרי הפעלה מחדש | ✅ המכל `helpdesk-db` (`postgres:17-alpine`) עלה במצב healthy. אחרי `docker compose down` ו־`up` מחדש המונה המשיך מ־1 ל־2, והשרת הרץ המשיך לכתוב למסד (רשומות 3 ו־4). פלט: `docs/test-results/docker-check.txt`, `docs/test-results/docker-run.txt` |
-| 3 | המיגרציה פועלת ו־Prisma שומר וקורא רשומה | ✅ `prisma migrate deploy` החיל את `20261129200000_init` על המסד ב־Docker, ו־`npm run db:check` הסתיים ב־`DB CHECK PASSED`. הטבלה נבדקה גם עם `psql` בתוך המכל. צילום מהלקוח: `docs/screenshots/02-client-db-check.jpg` |
+| 1 | הלקוח והשרת פועלים וקריאה מהלקוח לשרת מחזירה תשובה | ✅ נבדק בדפדפן: מסך הפתיחה מציג "השרת ענה: ok (helpdesk-server)". צילום: `docs/screenshots/01-client-home-calls-server.png` |
+| 2 | מסד הנתונים פועל ב־Docker, נגיש לשרת ושומר נתונים אחרי הפעלה מחדש | ✅ המכל `helpdesk-db` (`postgres:17-alpine`) עלה במצב healthy. אחרי `docker compose down` ו־`up` מחדש המונה המשיך מ־5 ל־6, כלומר הרשומות הקודמות נשמרו. השרת הרץ ממשיך לכתוב למסד מהמסך בלקוח. פלט: `docs/test-results/docker-check.txt`, `docs/test-results/docker-run.txt` |
+| 3 | המיגרציה פועלת ו־Prisma שומר וקורא רשומה | ✅ `prisma migrate deploy` החיל את שתי המיגרציות על המסד ב־Docker, וגם על מסד ריק חדש (`docs/test-results/fresh-db-migrations.txt`). `npm run db:check` הסתיים ב־`DB CHECK PASSED`. הטבלה נבדקה גם עם `psql` בתוך המכל. צילום מהלקוח: `docs/screenshots/02-client-db-check.png` |
 | 4 | Notifier מותקן ומציג התראה | ✅ `claude-notifications-go` 1.51.5 מותקן ומופעל. אירוע `AskUserQuestion` יצר התראת Windows "❓ Helpdesk: Notifier test" עם צליל. צילום: `docs/notifier-screenshot.png`, יומן: `docs/test-results/notifier-log.txt` |
 | 5 | הקמה מעותק נקי לפי ההוראות | ✅ המאגר שוכפל מחדש מ־GitHub לתיקייה ריקה: `npm ci` בשני הפרויקטים, `prisma generate`, בדיקת טיפוסים בשרת ו־`npm run build` בלקוח עברו בלי שגיאות. לא נמצא במאגר אף קובץ `.env`. בדיקת Docker מלאה בפקודה אחת: `scripts/verify-docker.ps1` |
 
 ### צילומי מסך
-![מסך הפתיחה – קריאה לשרת](docs/screenshots/01-client-home-calls-server.jpg)
+![מסך הפתיחה – קריאה לשרת](docs/screenshots/01-client-home-calls-server.png)
 
-![בדיקת מסד הנתונים – כתיבה וקריאה דרך Prisma](docs/screenshots/02-client-db-check.jpg)
+![בדיקת מסד הנתונים – כתיבה וקריאה דרך Prisma](docs/screenshots/02-client-db-check.png)
 
 ### פלט בדיקת Docker ו־Prisma (מקוצר, מתוך `scripts/verify-docker.ps1`)
 ```text
-Volume helpdesk_helpdesk-pgdata Created
 Container helpdesk-db Healthy
-Applying migration `20261129200000_init`
-All migrations have been successfully applied.
-Tickets in the database now: 1
+2 migrations found in prisma/migrations
+No pending migrations to apply.
+Tickets in the database now: 5
 DB CHECK PASSED
 ## docker compose down  (container removed, volume kept)
 Container helpdesk-db Removed
 Container helpdesk-db Healthy
-Tickets in the database now: 2
+Tickets in the database now: 6
 DB CHECK PASSED
 ```
+המונה ממשיך לעלות אחרי שהמכל נמחק ונוצר מחדש, כלומר הנתונים נשמרו בנפח `helpdesk-pgdata`.
 
-שורות הטבלה בתוך המכל (`docker exec helpdesk-db psql -U helpdesk -d helpdesk`):
+המיגרציות שהוחלו ושורות הטבלה בתוך המכל (`docker exec helpdesk-db psql -U helpdesk -d helpdesk`):
 ```text
- id |           title            | status | category  |        createdAt
-----+----------------------------+--------+-----------+-------------------------
-  1 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL | 2026-11-29 21:44:00.539
-  2 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL | 2026-11-29 21:44:11.915
+           migration_name           |          finished_at
+------------------------------------+-------------------------------
+ 20261129200000_init                | 2026-11-29 21:43:58.550089+00
+ 20261130000000_match_project_scope | 2026-11-30 11:09:06.605771+00
+
+ id |           title            | status |      category      |        createdAt
+----+----------------------------+--------+--------------------+-------------------------
+  1 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-29 21:44:00.539
+  2 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-29 21:44:11.915
+  ...
+  6 | פנייה לדוגמה – בדיקת חיבור | OPEN   | TECHNICAL_QUESTION | 2026-11-30 11:10:30.681
 ```
 
 ## דוגמה לביקורת על הצעת הסוכן
@@ -166,7 +179,12 @@ DB CHECK PASSED
 **מה תיקנו:** שינינו את הניסוח לתיאור של מה שצריך לקרות ולא של מה שקרה, וסימנו את הסעיף כלא גמור (commit `471d06e`).
 **הנימוק:** תיעוד שמדווח על בדיקה שלא בוצעה מטעה את הבודק, ולכן כל שורה בטבלת הבדיקות מבוססת רק על פלט שנשמר ב־`docs/test-results`.
 
-**דוגמה 2 – בחירת גרסה.** ההתקנה הראשונית של Prisma הייתה מביאה את `8.0.0-rc`, גרסת מועמד לא יציבה.
+**דוגמה 2 – סטטוסים וקטגוריות שהסוכן המציא.** קובצי הבסיס לא היו זמינים בתחילת העבודה, ו־Claude Code הגדיר במודל סטטוסים וקטגוריות משלו (`IN_PROGRESS`, `BILLING`, `ACCOUNT` ועוד).
+**מה בדקנו:** כשהתקבלו הקבצים המקוריים, השווינו את הסכמה מול `project-scope.md`. שם מוגדרים רק Open, Resolved, Closed, והקטגוריות General Question, Technical Question, Refund Request.
+**מה תיקנו:** עדכנו את הסכמה והוספנו מיגרציה שנייה (`20261130000000_match_project_scope`) שממירה גם את השורות הקיימות. לא ערכנו את המיגרציה הראשונה, כי היא כבר הוחלה על המסד.
+**הנימוק:** הסכמה צריכה לשקף את דרישות המערכת ולא ניחוש של הסוכן. מיגרציה חדשה, ולא עריכה של מיגרציה קיימת, שומרת על היסטוריה עקבית בכל מסד שכבר הריץ אותה.
+
+**דוגמה 3 – בחירת גרסה.** ההתקנה הראשונית של Prisma הייתה מביאה את `8.0.0-rc`, גרסת מועמד לא יציבה.
 **מה תיקנו:** נעלנו ל־`prisma@7` ו־`@prisma/client@7` (7.10.1, הגרסה היציבה האחרונה).
 **הנימוק:** בגרסת RC ה־API עשוי להשתנות, והתיעוד וההדרכות לא תואמים לה. בנוסף, `prisma init` יצר תיקיות `.agents/`, `.windsurf/` ו־`skills-lock.json` שאינן שייכות לפרויקט, והסרנו אותן.
 
@@ -174,4 +192,4 @@ DB CHECK PASSED
 - **Notifier ב־Windows**: ההתקנה נעצרה בהתחלה כי לתיקיית ההגדרות `%APPDATA%\agent-notifications` הייתה הרשאה בירושה לתוכנה אחרת, והכלי מסרב לעבוד כך מטעמי אבטחה. הפתרון היה להסיר את הירושה ולהשאיר הרשאה רק למשתמש, ל־SYSTEM ולמנהלים (`icacls ... /inheritance:r`). ההתראה הראשונה נכנסה למרכז ההודעות בלי חלון קופץ, לפי הגדרות ההתראות של Windows.
 - **Notifier, חלק אופציונלי**: הרכיב שמאפשר לסוכן לשלוח התראות יזומות (MCP) לא הושלם ("installation needs inspection"). ההתראות האוטומטיות דרך ה־hooks לא תלויות בו.
 - **Docker ב־Windows** דורש WSL 2. במחשב הפיתוח הותקן WSL (`wsl --install`) לפני הרצת המכל.
-- **שלושת קובצי הבסיס** (`docs/*.md`) שוחזרו מתיאור המטלה כי לא היו מצורפים; אם קיימים המקוריים, יש להחליפם.
+- **שלבים הבאים**: הזדהות, ניהול משתמשים, ניהול פניות מלא, בינה מלאכותית ודוא"ל לא מומשו, בהתאם למטלה (שלבים 2–8 ב־`implementation-plan.md`).

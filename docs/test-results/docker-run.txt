@@ -1,226 +1,56 @@
-## docker --version
+﻿## docker --version
 Docker version 29.9.3, build 5457199
 ## docker compose up -d --wait
- Image postgres:17-alpine Pulling 
-At C:\Users\yohan\helpdesk\scripts\verify-docker.ps1:14 char:37
- b88a5d98edb6 Pulling fs layer 0B
- 3bfefdb8e856 Pulling fs layer 0B
- 881fc932939e Pulling fs layer 0B
- 5bc1f3ef349d Pulling fs layer 0B
- 329a9259bb19 Pulling fs layer 0B
- 517559d123bd Pulling fs layer 0B
- c795bf66a383 Pulling fs layer 0B
- 3834788888c5 Pulling fs layer 0B
- 347a7fa9ed72 Pulling fs layer 0B
- fc266ea8b801 Download complete 0B
- d6bd5d959dd4 Download complete 0B
- 3bfefdb8e856 Downloading 116B
- 3bfefdb8e856 Download complete 0B
- b88a5d98edb6 Download complete 0B
- 347a7fa9ed72 Download complete 0B
- 881fc932939e Downloading 1.049MB
- 5bc1f3ef349d Download complete 0B
- 881fc932939e Downloading 2.097MB
- 881fc932939e Downloading 3.854MB
- 3834788888c5 Download complete 0B
- 881fc932939e Download complete 0B
- 881fc932939e Extracting 1B
- 517559d123bd Download complete 0B
- 329a9259bb19 Download complete 0B
- 881fc932939e Extracting 1B
- c795bf66a383 Downloading 1.049MB
- 881fc932939e Extracting 1B
- c795bf66a383 Downloading 2.097MB
- 881fc932939e Extracting 1B
- c795bf66a383 Downloading 3.146MB
- 5bc1f3ef349d Extracting 1B
- 881fc932939e Pull complete 0B
- c795bf66a383 Downloading 3.146MB
- 5bc1f3ef349d Pull complete 0B
- 329a9259bb19 Extracting 1B
- c795bf66a383 Downloading 4.194MB
- 3bfefdb8e856 Extracting 1B
- 329a9259bb19 Pull complete 0B
- c795bf66a383 Downloading 4.194MB
- 3bfefdb8e856 Pull complete 0B
- c795bf66a383 Downloading 5.243MB
- c795bf66a383 Downloading 6.291MB
- c795bf66a383 Downloading 6.291MB
- c795bf66a383 Downloading 8.389MB
- c795bf66a383 Downloading 9.437MB
- c795bf66a383 Downloading 10.49MB
- c795bf66a383 Downloading 11.53MB
- c795bf66a383 Downloading 12.58MB
- c795bf66a383 Downloading 14.68MB
- c795bf66a383 Downloading 16.78MB
- c795bf66a383 Downloading 17.83MB
- c795bf66a383 Downloading 19.92MB
- c795bf66a383 Downloading 20.97MB
- c795bf66a383 Downloading 22.02MB
- c795bf66a383 Downloading 24.12MB
- c795bf66a383 Downloading 25.17MB
- c795bf66a383 Downloading 26.21MB
- c795bf66a383 Downloading 28.31MB
- c795bf66a383 Downloading 30.41MB
- c795bf66a383 Downloading 31.46MB
- c795bf66a383 Downloading 33.55MB
- c795bf66a383 Downloading 35.65MB
- c795bf66a383 Downloading 37.75MB
- c795bf66a383 Downloading 38.8MB
- c795bf66a383 Downloading 40.89MB
- c795bf66a383 Downloading 42.99MB
- c795bf66a383 Downloading 44.04MB
- c795bf66a383 Downloading 45.09MB
- c795bf66a383 Downloading 47.19MB
- c795bf66a383 Downloading 48.23MB
- c795bf66a383 Downloading 49.28MB
- c795bf66a383 Downloading 50.33MB
- c795bf66a383 Downloading 52.43MB
- c795bf66a383 Downloading 53.48MB
- c795bf66a383 Downloading 55.57MB
- c795bf66a383 Downloading 56.62MB
- c795bf66a383 Downloading 57.67MB
- c795bf66a383 Downloading 59.77MB
- c795bf66a383 Downloading 60.82MB
- c795bf66a383 Downloading 61.87MB
- c795bf66a383 Downloading 63.96MB
- c795bf66a383 Downloading 66.06MB
- c795bf66a383 Downloading 67.11MB
- c795bf66a383 Downloading 68.16MB
- c795bf66a383 Downloading 69.21MB
- c795bf66a383 Downloading 71.3MB
- c795bf66a383 Downloading 72.35MB
- c795bf66a383 Downloading 73.4MB
- c795bf66a383 Downloading 75.5MB
- c795bf66a383 Downloading 77.59MB
- c795bf66a383 Downloading 78.64MB
- c795bf66a383 Downloading 80.74MB
- c795bf66a383 Downloading 81.79MB
- c795bf66a383 Downloading 83.89MB
- c795bf66a383 Downloading 84.93MB
- c795bf66a383 Downloading 85.98MB
- c795bf66a383 Downloading 88.08MB
- c795bf66a383 Downloading 89.13MB
- c795bf66a383 Downloading 91.23MB
- c795bf66a383 Downloading 92.27MB
- c795bf66a383 Downloading 94.37MB
- c795bf66a383 Downloading 95.42MB
- c795bf66a383 Downloading 96.47MB
- c795bf66a383 Downloading 98.57MB
- c795bf66a383 Downloading 99.61MB
- c795bf66a383 Downloading 100.7MB
- c795bf66a383 Downloading 101.7MB
- c795bf66a383 Downloading 103.8MB
- c795bf66a383 Downloading 104.9MB
- c795bf66a383 Downloading 107MB
- c795bf66a383 Downloading 108MB
- c795bf66a383 Downloading 109.1MB
- c795bf66a383 Downloading 111.1MB
- c795bf66a383 Downloading 112.6MB
- c795bf66a383 Download complete 0B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 1B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 2B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 3B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 4B
- c795bf66a383 Extracting 5B
- c795bf66a383 Extracting 5B
- 517559d123bd Extracting 1B
- c795bf66a383 Pull complete 0B
- 3834788888c5 Pull complete 0B
- 517559d123bd Pull complete 0B
- b88a5d98edb6 Pull complete 0B
- 347a7fa9ed72 Pull complete 0B
- Image postgres:17-alpine Pulled 
- Volume helpdesk_helpdesk-pgdata Creating 
- Network helpdesk_default Creating 
- Volume helpdesk_helpdesk-pgdata Created 
- Network helpdesk_default Created 
- Container helpdesk-db Creating 
- Container helpdesk-db Created 
- Container helpdesk-db Starting 
- Container helpdesk-db Started 
+ Container helpdesk-db Running 
  Container helpdesk-db Waiting 
  Container helpdesk-db Healthy 
 ## docker compose ps
-NAME          IMAGE                COMMAND                  SERVICE   CREATED          STATUS                   PORTS
-helpdesk-db   postgres:17-alpine   "docker-entrypoint.s…"   db        10 seconds ago   Up 7 seconds (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+NAME          IMAGE                COMMAND                  SERVICE   CREATED        STATUS                  PORTS
+helpdesk-db   postgres:17-alpine   "docker-entrypoint.s…"   db        13 hours ago   Up 13 hours (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
 ## npx prisma migrate deploy
-node.exe : Loaded Prisma config from prisma.config.ts.
+Loaded Prisma config from prisma.config.ts.
+System.Management.Automation.RemoteException
 Prisma schema loaded from prisma\schema.prisma.
 Datasource "db": PostgreSQL database "helpdesk", schema "public" at "localhost:5432"
-1 migration found in prisma/migrations
-Applying migration `20261129200000_init`
-The following migration(s) have been applied:
-migrations/
-  └─ 20261129200000_init/
-    └─ migration.sql
-All migrations have been successfully applied.
+
+2 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
 ## npm run db:check (before restart)
+
 > helpdesk-server@1.0.0 db:check
 > tsx src/db-check.ts
+
 Connecting to PostgreSQL through Prisma…
+
 ✔ Wrote ticket:
 {
-  id: 1,
+  id: 5,
   title: 'פנייה לדוגמה – בדיקת חיבור',
   description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
   status: 'OPEN',
-  category: 'TECHNICAL',
-  createdAt: 2026-11-29T21:44:00.539Z,
-  updatedAt: 2026-11-29T21:44:00.539Z
+  category: 'TECHNICAL_QUESTION',
+  createdAt: 2026-11-30T11:10:18.107Z,
+  updatedAt: 2026-11-30T11:10:18.107Z
 }
+
 ✔ Read it back:
 {
-  id: 1,
+  id: 5,
   title: 'פנייה לדוגמה – בדיקת חיבור',
   description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
   status: 'OPEN',
-  category: 'TECHNICAL',
-  createdAt: 2026-11-29T21:44:00.539Z,
-  updatedAt: 2026-11-29T21:44:00.539Z
+  category: 'TECHNICAL_QUESTION',
+  createdAt: 2026-11-30T11:10:18.107Z,
+  updatedAt: 2026-11-30T11:10:18.107Z
 }
-Tickets in the database now: 1
+
+Tickets in the database now: 5
+
 DB CHECK PASSED
 ## docker compose down  (container removed, volume kept)
  Container helpdesk-db Stopping 
-At C:\Users\yohan\helpdesk\scripts\verify-docker.ps1:20 char:63
  Container helpdesk-db Stopped 
  Container helpdesk-db Removing 
  Container helpdesk-db Removed 
@@ -228,7 +58,6 @@ At C:\Users\yohan\helpdesk\scripts\verify-docker.ps1:20 char:63
  Network helpdesk_default Removed 
 ## docker compose up -d --wait
  Network helpdesk_default Creating 
-At C:\Users\yohan\helpdesk\scripts\verify-docker.ps1:21 char:37
  Network helpdesk_default Created 
  Container helpdesk-db Creating 
  Container helpdesk-db Created 
@@ -237,30 +66,36 @@ At C:\Users\yohan\helpdesk\scripts\verify-docker.ps1:21 char:37
  Container helpdesk-db Waiting 
  Container helpdesk-db Healthy 
 ## npm run db:check (after restart - ticket count must keep growing)
+
 > helpdesk-server@1.0.0 db:check
 > tsx src/db-check.ts
+
 Connecting to PostgreSQL through Prisma…
+
 ✔ Wrote ticket:
 {
-  id: 2,
+  id: 6,
   title: 'פנייה לדוגמה – בדיקת חיבור',
   description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
   status: 'OPEN',
-  category: 'TECHNICAL',
-  createdAt: 2026-11-29T21:44:11.915Z,
-  updatedAt: 2026-11-29T21:44:11.915Z
+  category: 'TECHNICAL_QUESTION',
+  createdAt: 2026-11-30T11:10:30.681Z,
+  updatedAt: 2026-11-30T11:10:30.681Z
 }
+
 ✔ Read it back:
 {
-  id: 2,
+  id: 6,
   title: 'פנייה לדוגמה – בדיקת חיבור',
   description: 'רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.',
   status: 'OPEN',
-  category: 'TECHNICAL',
-  createdAt: 2026-11-29T21:44:11.915Z,
-  updatedAt: 2026-11-29T21:44:11.915Z
+  category: 'TECHNICAL_QUESTION',
+  createdAt: 2026-11-30T11:10:30.681Z,
+  updatedAt: 2026-11-30T11:10:30.681Z
 }
-Tickets in the database now: 2
+
+Tickets in the database now: 6
+
 DB CHECK PASSED
 ## docker volume ls
 DRIVER    VOLUME NAME

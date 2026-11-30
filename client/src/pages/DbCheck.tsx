@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router'
 
 type Ticket = {
   id: number
@@ -34,6 +35,16 @@ export default function DbCheck() {
       setLoading(false)
     }
   }
+
+  // /db-check?run=1 runs the check once on load (handy for screenshots and demos).
+  const [searchParams] = useSearchParams()
+  const autoRan = useRef(false)
+  useEffect(() => {
+    if (searchParams.get('run') === '1' && !autoRan.current) {
+      autoRan.current = true
+      void runCheck()
+    }
+  }, [searchParams])
 
   return (
     <section className="space-y-6">

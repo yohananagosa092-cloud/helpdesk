@@ -11,7 +11,7 @@ export async function writeAndReadSampleTicket() {
       description:
         "רשומה סינתטית שנוצרה אוטומטית כדי לוודא ש־Prisma כותב וקורא מ־PostgreSQL.",
       status: "OPEN",
-      category: "TECHNICAL",
+      category: "TECHNICAL_QUESTION",
     },
   });
 

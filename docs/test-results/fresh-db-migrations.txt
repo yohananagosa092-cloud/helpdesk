@@ -1,0 +1,13 @@
+## Fresh empty database (helpdesk_fresh): npx prisma migrate deploy
+2 migrations found in prisma/migrations
+Applying migration `20261129200000_init`
+Applying migration `20261130000000_match_project_scope`
+All migrations have been successfully applied.
+
+## npm run db:check on the fresh database
+  status: 'OPEN',
+  category: 'TECHNICAL_QUESTION',
+  status: 'OPEN',
+  category: 'TECHNICAL_QUESTION',
+Tickets in the database now: 1
+DB CHECK PASSED
