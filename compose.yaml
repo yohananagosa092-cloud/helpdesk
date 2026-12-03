@@ -1,0 +1,32 @@
+# מסד נתונים PostgreSQL לפיתוח מקומי (מטלה 1, סעיף 2)
+# הפעלה:  docker compose up -d
+# עצירה:  docker compose down        (הנתונים נשמרים ב-volume)
+# מחיקה:  docker compose down -v     (מוחק גם את הנתונים!)
+#
+# הערכים נלקחים מקובץ .env שבתיקייה הראשית (מעתיקים אותו מ-.env.example).
+
+services:
+  db:
+    # גרסת התמונה: PostgreSQL 17 על Alpine (תמונה קטנה)
+    image: postgres:17-alpine
+    container_name: solaris-helpdesk-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      # פורט במחשב : פורט בתוך המכל. במחשב משתמשים ב-5433 כי 5432 כבר תפוס
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      # volume בעל שם = אחסון מתמשך. הנתונים נשארים גם אחרי עצירה והפעלה מחדש
+      - helpdesk-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # בודק כל 5 שניות שהמסד מוכן לקבל חיבורים
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  helpdesk-pgdata:
