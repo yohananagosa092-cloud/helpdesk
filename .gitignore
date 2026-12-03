@@ -1,0 +1,13 @@
+# תלויות ותוצרי build
+node_modules/
+dist/
+
+# קובצי סביבה עם סיסמאות (רק .env.example נכנס למאגר)
+.env
+.env.*
+!.env.example
+
+# קבצים של מערכת ההפעלה והעורך
+.DS_Store
+Thumbs.db
+*.log
