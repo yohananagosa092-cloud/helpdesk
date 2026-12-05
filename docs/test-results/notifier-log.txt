@@ -1,0 +1,24 @@
+﻿# Notifier (claude-notifications-go 1.51.5) - log of the test event, 2026-12-05
+# 20:12-20:14: failures before the fix (ConfigPermissionDenied). 20:18: the test after the fix.
+
+[2026-12-05 20:12:13] [ERROR] CRITICAL ERROR - Failed to create handler: failed to load config: ConfigPermissionDenied: path="C:\\Users\\yohan\\AppData\\Roaming\\agent-notifications\\config.json" offset=0
+[2026-12-05 20:14:07] [ERROR] CRITICAL ERROR - Failed to create handler: failed to load config: ConfigPermissionDenied: path="C:\\Users\\yohan\\AppData\\Roaming\\agent-notifications\\config.json" offset=0
+[2026-12-05 20:18:46] [DEBUG] PID:5980: === Hook triggered: PreToolUse ===
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Hook data: session=solaris-notifier-test, transcript=, tool=AskUserQuestion
+[2026-12-05 20:18:46] [DEBUG] PID:5980: PreToolUse: tool_name='AskUserQuestion'
+[2026-12-05 20:18:46] [DEBUG] PID:5980: PreToolUse: session state written (tool=AskUserQuestion)
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Lock acquired, proceeding with notification
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Checking question cooldown: cooldownSeconds=7
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Session state: lastNotificationTime=0, lastNotificationStatus=
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Question NOT suppressed (cooldown check passed)
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Session name: bold solaris, git branch: main, folder: solaris-os
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Webhook notification disabled for status: question
+[2026-12-05 20:18:46] [DEBUG] PID:5980: terminal bell: delivered to parent console
+[2026-12-05 20:18:46] [DEBUG] PID:5980: Windows toast click-to-focus target: {HWND:13304392 PID:34072 Title:מטלת מערכות הפעלה סולריות - Untitled (Workspace) - Visual Studio Code Folder:solaris-os WarpURL:}
+[2026-12-05 20:18:47] [DEBUG] PID:5980: Desktop notification sent via Windows click-to-focus: title=❓ Solaris helpdesk: Notifier test
+[2026-12-05 20:18:47] [DEBUG] PID:5980: Detached sound process spawned: pid=53920 sound=C:\Users\yohan\.claude\plugins\cache\claude-notifications-go\claude-notifications-go\1.51.5\sounds\question.mp3
+[2026-12-05 20:18:47] [DEBUG] PID:5980: === Hook completed: PreToolUse ===
+[2026-12-05 20:18:47] [INFO] PID:5980: Shutting down webhook sender...
+[2026-12-05 20:18:47] [INFO] PID:5980: All webhook requests completed
+[2026-12-05 20:18:47] [DEBUG] play-sound pid=53920: starting: sound=C:\Users\yohan\.claude\plugins\cache\claude-notifications-go\claude-notifications-go\1.51.5\sounds\question.mp3 volume=1.00 device=""
+[2026-12-05 20:18:50] [DEBUG] play-sound pid=53920: finished: sound=C:\Users\yohan\.claude\plugins\cache\claude-notifications-go\claude-notifications-go\1.51.5\sounds\question.mp3
