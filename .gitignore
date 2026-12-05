@@ -11,3 +11,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# קוד שנוצר אוטומטית על ידי Prisma (נוצר מחדש ב-npm install)
+server/generated/

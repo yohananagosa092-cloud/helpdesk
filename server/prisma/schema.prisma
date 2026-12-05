@@ -1,0 +1,38 @@
+// סכמת Prisma, שלב 1: מודל ראשוני קטן אחד (פניית תמיכה)
+// כתובת המסד מגיעה מ-DATABASE_URL (ראו prisma.config.ts ו-.env.example)
+
+// יוצר קוד TypeScript לגישה למסד בתיקייה server/generated/prisma
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// סטטוסים של פנייה, לפי project-scope.md: Open, Resolved, Closed
+enum TicketStatus {
+  OPEN
+  RESOLVED
+  CLOSED
+}
+
+/// קטגוריות של פנייה, לפי project-scope.md
+enum TicketCategory {
+  GENERAL_QUESTION
+  TECHNICAL_QUESTION
+  REFUND_REQUEST
+}
+
+/// פניית תמיכה. בשלבים הבאים תיווצר מאימייל נכנס
+model Ticket {
+  id          Int            @id @default(autoincrement())
+  subject     String
+  body        String
+  senderEmail String
+  status      TicketStatus   @default(OPEN)
+  category    TicketCategory @default(GENERAL_QUESTION)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
