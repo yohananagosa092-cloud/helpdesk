@@ -64,3 +64,11 @@ $exe = "$env:USERPROFILE\.claude\plugins\cache\claude-notifications-go\claude-no
 ```
 
 היומן המלא: [test-results/notifier-log.txt](test-results/notifier-log.txt).
+
+## צילום מסך
+
+ההתראה במרכז ההודעות של Windows (Win+N), 2026-12-05 בשעה 20:21. מתחת לכותרת מופיעים שם השיחה ותיקיית הפרויקט (`solaris-os`):
+
+![התראת ה-Notifier במרכז ההודעות של Windows](notifier-screenshot.png)
+
+הערה: אצלנו ההתראה לא קופצת על המסך אלא נכנסת ישר למרכז ההודעות. זה נקבע בהגדרות ההתראות של Windows.
