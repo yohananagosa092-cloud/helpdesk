@@ -9,17 +9,19 @@
 
 ## Phase 2: Authentication
 
-- [ ] Create login page
-- [ ] Implement login API endpoint
-- [ ] Implement session-based authentication middleware
-- [ ] Implement logout API endpoint
-- [ ] Add route protection on the frontend (redirect to login if unauthenticated)
+- [x] Create login page
+- [x] Implement login API endpoint (Better Auth `/api/auth/sign-in/email`)
+- [x] Implement session-based authentication middleware (`requireAuth`, `requireAdmin`, `requireTrustedOrigin`)
+- [x] Implement logout API endpoint (Better Auth `/api/auth/sign-out`)
+- [x] Add route protection on the frontend (redirect to login if unauthenticated)
+- [x] Block public sign-up on the server; seed the first admin and a test agent
+- Tested: `npm run test:auth-wiring` (5/5) and `npm run test:auth-smoke` (22/22) against the dev server, 2026-12-22.
 
 ## Phase 3: User Management
 
 - [ ] Create user management page (admin only)
 - [ ] Implement create agent API endpoint
-- [ ] Implement list users API endpoint
+- [x] Implement list users API endpoint (admin only; UI list only, CRUD comes after the ticket core)
 - [ ] Implement edit user API endpoint
 - [ ] Implement delete user API endpoint
 - [ ] Add role-based access control (admin vs agent)

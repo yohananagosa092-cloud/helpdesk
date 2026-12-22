@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express'
 import { fromNodeHeaders } from 'better-auth/node'
 import { auth, CLIENT_ORIGIN } from '../auth.js'
+import { prisma } from '../db.js'
 
 // המשתמש המחובר, כפי שהשרת שמר אותו בבקשה אחרי בדיקת ה-session
 export type StaffUser = { id: string; name: string; email: string; role: 'admin' | 'agent' }
@@ -33,10 +34,15 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
     if (!result) {
       return res.status(401).json({ error: 'UNAUTHORIZED', message: 'צריך להתחבר' })
     }
-    const user = result.user as typeof result.user & { role?: string }
-    // התפקיד נלקח מהמסד בלבד. ערך לא מוכר נחשב לנציג, כדי לא לתת בטעות הרשאת מנהל
-    const role = user.role === 'admin' ? 'admin' : 'agent'
-    req.staff = { id: user.id, name: user.name, email: user.email, role }
+    // טוענים את המשתמש מחדש מהמסד לפי המזהה המאומת, כדי שהתפקיד יהיה תמיד העדכני (מתכון A22)
+    const user = await prisma.user.findUnique({
+      where: { id: result.user.id },
+      select: { id: true, name: true, email: true, role: true },
+    })
+    if (!user) {
+      return res.status(401).json({ error: 'UNAUTHORIZED', message: 'צריך להתחבר' })
+    }
+    req.staff = user
     next()
   } catch (err) {
     next(err)

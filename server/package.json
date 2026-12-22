@@ -13,7 +13,11 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "postinstall": "prisma generate",
-    "seed": "tsx src/seed.ts"
+    "seed:admin": "tsx src/seed.ts admin",
+    "seed:agent": "tsx src/seed.ts agent",
+    "test:auth-wiring": "tsx scripts/auth-wiring.ts",
+    "test:auth-smoke": "tsx scripts/auth-smoke.ts",
+    "db:status": "prisma migrate status"
   },
   "license": "ISC",
   "type": "module",
