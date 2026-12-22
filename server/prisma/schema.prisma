@@ -1,4 +1,4 @@
-// סכמת Prisma, שלב 1: מודל ראשוני קטן אחד (פניית תמיכה)
+// סכמת Prisma: פניות, התכתבות, יומן, טיוטות ותור שליחה, ומודלי ההזדהות של Better Auth
 // כתובת המסד מגיעה מ-DATABASE_URL (ראו prisma.config.ts ו-.env.example)
 
 // יוצר קוד TypeScript לגישה למסד בתיקייה server/generated/prisma
@@ -11,30 +11,153 @@ datasource db {
   provider = "postgresql"
 }
 
-/// סטטוסים של פנייה, לפי project-scope.md: Open, Resolved, Closed
+/// מצבי פנייה (מתכון E05): open -> resolved, resolved -> open או closed. closed הוא סופי
 enum TicketStatus {
-  OPEN
-  RESOLVED
-  CLOSED
+  open
+  resolved
+  closed
 }
 
-/// קטגוריות של פנייה, לפי project-scope.md
+/// שלוש הקטגוריות של project-scope.md
 enum TicketCategory {
-  GENERAL_QUESTION
-  TECHNICAL_QUESTION
-  REFUND_REQUEST
+  general_question
+  technical_question
+  refund_request
 }
 
-/// פניית תמיכה. בשלבים הבאים תיווצר מאימייל נכנס
+/// כיוון הודעה: נכנסת מהפונה או יוצאת מהצוות
+enum MessageDirection {
+  inbound
+  outbound
+}
+
+/// מי ביצע פעולה ביומן: משתמש צוות או המערכת (למשל קליטת דוא"ל, worker)
+enum ActorType {
+  staff
+  system
+}
+
+/// מצבי פריט בתור השליחה (מתכונים E08, E08a)
+enum OutboxStatus {
+  pending
+  processing
+  sent
+  failed
+  unknown
+}
+
+/// פניית תמיכה. נוצרת מדוא"ל נכנס. אין מחיקת פניות
 model Ticket {
-  id          Int            @id @default(autoincrement())
-  subject     String
-  body        String
-  senderEmail String
-  status      TicketStatus   @default(OPEN)
-  category    TicketCategory @default(GENERAL_QUESTION)
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  id             Int            @id @default(autoincrement())
+  subject        String
+  requesterEmail String
+  status         TicketStatus   @default(open)
+  category       TicketCategory @default(general_question)
+  // גרסה לנעילה אופטימית: כל עדכון מצב או קטגוריה מגדיל אותה, ועדכון בגרסה ישנה נדחה ב-409
+  version        Int            @default(1)
+  // תשובה לפנייה סגורה פותחת פנייה חדשה שמקושרת לקודמת
+  parentTicketId Int?
+  parent         Ticket?        @relation("TicketFollowUps", fields: [parentTicketId], references: [id], onDelete: Restrict)
+  followUps      Ticket[]       @relation("TicketFollowUps")
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  messages       Message[]
+  events         AuditEvent[]
+  drafts         Draft[]
+
+  @@index([updatedAt, id])
+  @@index([status])
+  @@index([category])
+  @@index([parentTicketId])
+}
+
+/// הודעה בהתכתבות. צמד ספק + מזהה הודעה חיצוני ייחודי, כדי שקליטה חוזרת לא תכפיל הודעות
+model Message {
+  id                Int              @id @default(autoincrement())
+  ticketId          Int
+  ticket            Ticket           @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  direction         MessageDirection
+  fromEmail         String
+  toEmail           String
+  subject           String
+  body              String
+  // ספק הדואר (fixture, mock ...). להודעה יוצאת נקבע בזמן השליחה
+  provider          String
+  // חובה להודעה נכנסת; להודעה יוצאת שממתינה בתור הוא null עד אישור הספק
+  externalMessageId String?
+  inReplyTo         String?
+  // משתמש הצוות שכתב את התשובה (null להודעה נכנסת). Restrict: אי אפשר למחוק משתמש עם היסטוריה
+  authorId          String?
+  author            User?            @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  createdAt         DateTime         @default(now())
+  outbox            Outbox?
+
+  @@unique([provider, externalMessageId])
+  @@index([ticketId, createdAt])
+  @@index([externalMessageId])
+}
+
+/// יומן פעולות עסקי: מה קרה, מתי ומי ביצע (משתמש צוות או system)
+model AuditEvent {
+  id          Int       @id @default(autoincrement())
+  ticketId    Int?
+  ticket      Ticket?   @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  action      String
+  actorType   ActorType
+  actorUserId String?
+  actor       User?     @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  details     Json?
+  createdAt   DateTime  @default(now())
+
+  @@index([ticketId, createdAt])
+}
+
+/// טיוטת תשובה של נציג לפנייה. טיוטה לבדה לא שולחת כלום
+model Draft {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  body      String
+  version   Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([ticketId, authorId])
+}
+
+/// תור שליחה: פריט אחד לכל תשובה מאושרת. clientRequestId מונע כפילות בלחיצה כפולה
+model Outbox {
+  id                Int          @id @default(autoincrement())
+  messageId         Int          @unique
+  message           Message      @relation(fields: [messageId], references: [id], onDelete: Restrict)
+  clientRequestId   String       @unique
+  // גיבוב של תוכן הבקשה: אותו מזהה עם תוכן אחר נדחה
+  requestHash       String
+  status            OutboxStatus @default(pending)
+  attempts          Int          @default(0)
+  // עד מתי ה-worker "מחזיק" את הפריט. אחרי קריסה, פריט שה-lease שלו פג עובר ל-unknown ולא נשלח שוב
+  leaseUntil        DateTime?
+  lastError         String?
+  providerMessageId String?
+  sentAt            DateTime?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([status, id])
+}
+
+/// תיבת הדואר של ספק ה-mock: מה "נשלח" בפועל. ייחודי לפי פריט בתור, כדי להוכיח תוצאת mock אחת
+model MockMailbox {
+  id                Int      @id @default(autoincrement())
+  outboxId          Int      @unique
+  providerMessageId String   @unique
+  toEmail           String
+  subject           String
+  body              String
+  inReplyTo         String?
+  createdAt         DateTime @default(now())
 }
 
 // ===== מטלה 2, שלב 1: הזדהות (Better Auth) =====
@@ -59,6 +182,10 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  // היסטוריה שמונעת מחיקה של משתמש (מחיקה תחזיר 409 עם הסבר)
+  messages      Message[]
+  auditEvents   AuditEvent[]
+  drafts        Draft[]
 }
 
 /// התחברות פעילה שנשמרת במסד (database session). העוגייה מחזיקה רק את ה-token

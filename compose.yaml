@@ -1,4 +1,4 @@
-# מסד נתונים PostgreSQL לפיתוח מקומי (מטלה 1, סעיף 2)
+# מסד נתונים PostgreSQL לפיתוח מקומי (מטלה 1, סעיף 2), ומסד בדיקות נפרד (מטלה 2)
 # הפעלה:  docker compose up -d
 # עצירה:  docker compose down        (הנתונים נשמרים ב-volume)
 # מחיקה:  docker compose down -v     (מוחק גם את הנתונים!)
@@ -28,5 +28,28 @@ services:
       timeout: 3s
       retries: 10
 
+  # מסד בדיקות נפרד (מתכון T01). עולה רק עם הפרופיל test:
+  #   docker compose --profile test up -d --wait db_test
+  # פורט, משתמש, מסד ו-volume נפרדים לגמרי מהפיתוח. הסיסמה מגיעה מ-TEST_POSTGRES_PASSWORD ב-.env
+  # (נוצרת ב-npm run setup:test-env). ברירת המחדל הריקה מאפשרת להפעיל את db גם לפני שנוצרה
+  db_test:
+    image: postgres:17-alpine
+    container_name: solaris-helpdesk-db-test
+    profiles: ["test"]
+    environment:
+      POSTGRES_USER: helpdesk_test
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:-}
+      POSTGRES_DB: helpdesk_test
+    ports:
+      - "${TEST_POSTGRES_PORT:-55433}:5432"
+    volumes:
+      - helpdesk-test-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpdesk_test -d helpdesk_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
   helpdesk-pgdata:
+  helpdesk-test-pgdata:

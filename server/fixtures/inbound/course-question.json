@@ -1,0 +1,8 @@
+{
+  "provider": "fixture",
+  "messageId": "course-question-001",
+  "from": "curious.student@example.test",
+  "to": "support@helpdesk.local",
+  "subject": "מתי מתחיל הסמסטר?",
+  "text": "רציתי לדעת מתי מתחיל הסמסטר הבא ואיפה רואים את מערכת השעות. (הודעת תרגול מלאכותית)"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "fixture",
+  "messageId": "course-login-001",
+  "from": "student@example.test",
+  "to": "support@helpdesk.local",
+  "subject": "לא מצליח להיכנס לקורס",
+  "text": "שלום, ניסיתי להיכנס לאתר הקורס עם הכתובת שלי ומקבל הודעה שאין לי גישה. מה עושים? (הודעת תרגול מלאכותית)"
+}

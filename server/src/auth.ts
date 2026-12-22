@@ -36,4 +36,7 @@ export const auth = betterAuth({
   },
   // Better Auth דוחה בקשות כתיבה מכתובת שאינה ברשימה (הגנת Origin/CSRF)
   trustedOrigins: [CLIENT_ORIGIN],
+  // Better Auth מכבה את בדיקת ה-Origin שלו כש-NODE_ENV=test. מבקשים במפורש שלא יכבה,
+  // כדי שהבדיקות יבדקו את אותה הגנה שרצה בפיתוח ובפרודקשן
+  advanced: { disableOriginCheck: false },
 })

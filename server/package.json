@@ -17,7 +17,16 @@
     "seed:agent": "tsx src/seed.ts agent",
     "test:auth-wiring": "tsx scripts/auth-wiring.ts",
     "test:auth-smoke": "tsx scripts/auth-smoke.ts",
-    "db:status": "prisma migrate status"
+    "db:status": "prisma migrate status",
+    "demo:inbox": "tsx scripts/demo-inbox.ts",
+    "demo:seed": "tsx scripts/demo-seed.ts",
+    "dev:outbox": "tsx src/worker.ts",
+    "start:worker": "node dist/src/worker.js",
+    "setup:test-env": "tsx scripts/setup-test-env.ts",
+    "test:prepare": "tsx scripts/test-prepare.ts",
+    "test:integration": "tsx scripts/run-integration.ts",
+    "test:e2e": "tsx scripts/run-e2e.ts",
+    "test:authorization": "tsx scripts/run-integration.ts tests/authorization.test.ts"
   },
   "license": "ISC",
   "type": "module",
@@ -28,9 +37,11 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",

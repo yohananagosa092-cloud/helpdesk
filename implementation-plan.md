@@ -19,49 +19,62 @@
 
 ## Phase 3: User Management
 
-- [ ] Create user management page (admin only)
-- [ ] Implement create agent API endpoint
-- [x] Implement list users API endpoint (admin only; UI list only, CRUD comes after the ticket core)
-- [ ] Implement edit user API endpoint
-- [ ] Implement delete user API endpoint
-- [ ] Add role-based access control (admin vs agent)
+- [x] Create user management page (admin only) (`/users`)
+- [x] Implement create agent API endpoint (atomic User + credential Account; role set on the server)
+- [x] Implement list users API endpoint (admin only)
+- [x] Implement edit user API endpoint (name and email only)
+- [x] Implement delete user API endpoint (blocks self-delete, last admin and users with history; revokes sessions)
+- [x] Add role-based access control (admin vs agent) on the server and in the UI
+- Tested: `tests/users.test.ts`, `tests/authorization.test.ts`, E2E (agent has no Users screen, admin has).
 
-## Phase 4: Ticket CRUD
+## Phase 4: Tickets
 
-- [ ] Implement create ticket API endpoint
-- [ ] Implement list tickets API endpoint (with filtering by status and category, sorting)
-- [ ] Implement get ticket API endpoint
-- [ ] Implement update ticket API endpoint (change status, assign agent)
-- [ ] Create ticket list page with filtering and sorting
-- [ ] Create ticket detail page
+- [x] Create tickets from inbound email (fixture adapter, `npm run demo:inbox`); no manual create endpoint, customers write by email
+- [x] Implement list tickets API endpoint (filter by status and category, search, sort by last update, pagination up to 50)
+- [x] Implement get ticket API endpoint (messages, history, follow-ups, draft, allowed transitions)
+- [x] Implement status and category changes with `version` (409 on a stale version). No agent assignment: all staff handle all tickets (course decision)
+- [x] Create ticket list page with filters kept in the URL
+- [x] Create ticket detail page (messages as safe text, actions, history)
+- [x] Fixed practice data (`npm run demo:seed`): 2 open + 1 resolved, 2 general + 1 refund; rerun is safe
+- Tested: `tests/tickets.test.ts`, `tests/inbound.test.ts`, E2E full flow.
 
-## Phase 5: AI Features
+## Phase 5: AI Features (mock)
 
-- [ ] Set up Claude API integration
-- [ ] Implement auto-classification endpoint (categorize incoming tickets)
-- [ ] Implement AI summary endpoint (generate ticket summary)
-- [ ] Implement AI suggested reply endpoint
-- [ ] Build knowledge base structure and seed with initial content
-- [ ] Integrate AI features into ticket detail page UI
+- [x] `AIProvider` interface with a deterministic mock (`AI_MODE=mock`), output validation, input limit and timeout
+- [x] Classification suggestion; accepting it is a separate agent action recorded in the audit log
+- [x] Summary that cites message ids of the ticket
+- [x] Suggested reply from the knowledge base (`KB-LOGIN-01`), or a clarification request when nothing matches
+- [x] Polish a draft without changing facts
+- [x] Integrate AI features into the ticket detail page, marked as mock
+- [ ] Real model (Claude API): optional, not built
+- Tested: `tests/ai.test.ts`, E2E (AI failure case).
 
-## Phase 6: Email Integration
+## Phase 6: Email Integration (mock)
 
-- [ ] Set up email provider (SendGrid/Mailgun)
-- [ ] Implement inbound email webhook to create tickets
-- [ ] Implement outbound email sending when an agent replies
-- [ ] Handle email threading (replies linked to existing tickets)
+- [x] Inbound service with uniqueness per provider + message id (no duplicates, also in parallel)
+- [x] Threading by known message id + matching sender; reply to a closed ticket opens a linked ticket
+- [x] Drafts, preview and approval with an idempotency key
+- [x] Transactional outbox + separate worker (`MAIL_MODE=mock`), retries, `failed` and `unknown` states, crash recovery without resending
+- [x] Admin view of failed/unknown outbox items with manual requeue
+- [ ] Real email provider (SendGrid/Mailgun) and inbound webhook: optional, not built
+- Tested: `tests/outbox.test.ts`, `tests/inbound.test.ts`, E2E (double click, worker recovery).
 
 ## Phase 7: Dashboard
 
-- [ ] Create dashboard page with ticket overview stats (open, resolved, closed counts)
-- [ ] Add tickets by category breakdown
-- [ ] Add recent tickets list
-- [ ] Add quick filters to navigate to filtered ticket list
+- [x] Create dashboard page with counts by status from the database
+- [x] Add tickets by category breakdown
+- [x] Add recently updated open tickets
+- [x] Cards open the matching filtered ticket list
+- Tested: `tests/tickets.test.ts` (counts equal filtered lists), E2E (card opens the filtered list).
 
-## Phase 8: Polish & Deployment
+## Phase 8: Quality, Tests & Handoff
 
-- [ ] Add input validation and error handling across all endpoints
-- [ ] Add loading states and error states on the frontend
-- [ ] Write Dockerfile for server and client
-- [ ] Set up Docker Compose for local development
-- [ ] Write deployment configuration
+- [x] Input validation (Zod) and consistent error responses across all endpoints
+- [x] Loading, empty and error states on the frontend (not covered by automated tests)
+- [x] Technical logs with request id, ticket id, action, duration and result; no secrets or message bodies
+- [x] Isolated test environment (`helpdesk_test`, API 3101, client 5174) and runners that refuse the dev database
+- [x] Integration tests (61) and Playwright browser tests (4) with reports and traces on failure
+- [x] Authorization audit with findings, fixes and re-tests (`docs/auth-security-audit.md`)
+- [x] Docker Compose for the databases (dev + test)
+- [ ] Data Grid evidence (4 screenshots): instructions ready, screenshots not taken yet
+- [ ] Dockerfiles and deployment configuration: not built (optional; requirements in README.md)

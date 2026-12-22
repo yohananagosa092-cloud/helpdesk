@@ -1,0 +1,9 @@
+{
+  "provider": "fixture",
+  "messageId": "course-login-reply-001",
+  "inReplyTo": "course-login-001",
+  "from": "student@example.test",
+  "to": "support@helpdesk.local",
+  "subject": "Re: לא מצליח להיכנס לקורס",
+  "text": "תודה, עכשיו יש לי בעיה חדשה: אני לא רואה את הקורס ברשימה. (הודעת תרגול מלאכותית)"
+}

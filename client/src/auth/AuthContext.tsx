@@ -37,6 +37,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refresh().catch(() => setLoading(false))
   }, [refresh])
 
+  // כשקריאה כלשהי מקבלת 401, המשתמש כבר לא מחובר: מאפסים, והשומר מעביר למסך הכניסה
+  useEffect(() => {
+    const onExpired = () => setUser(null)
+    window.addEventListener('auth:expired', onExpired)
+    return () => window.removeEventListener('auth:expired', onExpired)
+  }, [])
+
   // כניסה בדוא"ל וסיסמה. השרת קובע עוגייה, ואז טוענים את פרטי המשתמש
   const login = useCallback(
     async (email: string, password: string) => {

@@ -1,0 +1,9 @@
+{
+  "provider": "fixture",
+  "messageId": "course-login-spoof-001",
+  "inReplyTo": "course-login-001",
+  "from": "someone.else@example.test",
+  "to": "support@helpdesk.local",
+  "subject": "Re: לא מצליח להיכנס לקורס",
+  "text": "אני מנסה להצטרף להתכתבות של סטודנט אחר. (הודעת תרגול: שולח שאינו תואם)"
+}

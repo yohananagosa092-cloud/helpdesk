@@ -8,8 +8,9 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      // כל בקשה שמתחילה ב-/api עוברת לשרת שרץ על פורט 3001
-      '/api': 'http://localhost:3001',
+      // כל בקשה שמתחילה ב-/api עוברת לשרת. ברירת מחדל: שרת הפיתוח בפורט 3001.
+      // בבדיקות מבודדות מעבירים VITE_API_PROXY כדי לפנות לשרת הבדיקות ולא לשרת הפיתוח
+      '/api': process.env.VITE_API_PROXY ?? 'http://localhost:3001',
     },
   },
 })

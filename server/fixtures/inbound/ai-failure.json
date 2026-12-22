@@ -1,0 +1,8 @@
+{
+  "provider": "fixture",
+  "messageId": "ai-failure-001",
+  "from": "timeout.student@example.test",
+  "to": "support@helpdesk.local",
+  "subject": "שאלה שמפעילה כשל AI [mock:ai-timeout]",
+  "text": "הודעת תרגול: הסימון [mock:ai-timeout] גורם לשירות ה-AI המדומה לחרוג מזמן ההמתנה, כדי לבדוק שטיפול ידני ממשיך."
+}

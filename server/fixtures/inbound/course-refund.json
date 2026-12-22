@@ -1,0 +1,8 @@
+{
+  "provider": "fixture",
+  "messageId": "course-refund-001",
+  "from": "refund.student@example.test",
+  "to": "support@helpdesk.local",
+  "subject": "בקשה להחזר על דמי הרשמה",
+  "text": "נרשמתי פעמיים לאותו קורס בטעות. אפשר לקבל החזר על התשלום הכפול? (הודעת תרגול מלאכותית)"
+}

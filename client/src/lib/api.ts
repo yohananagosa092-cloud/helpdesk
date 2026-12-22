@@ -18,6 +18,8 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   })
   const data = await res.json().catch(() => null)
   if (!res.ok) {
+    // 401 באמצע עבודה = ההתחברות פגה או בוטלה. מודיעים לאפליקציה כדי שתחזיר למסך הכניסה
+    if (res.status === 401 && path !== '/api/me') window.dispatchEvent(new Event('auth:expired'))
     throw new ApiError(res.status, data?.message ?? `שגיאה ${res.status}`, data?.error)
   }
   return data as T

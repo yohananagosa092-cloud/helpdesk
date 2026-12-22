@@ -14,3 +14,7 @@ Thumbs.db
 
 # קוד שנוצר אוטומטית על ידי Prisma (נוצר מחדש ב-npm install)
 server/generated/
+
+# תוצרי בדיקות (דוחות, trace, לוגים). נוצרים מחדש בכל הרצה
+server/test-results/
+server/playwright-report/
