@@ -19,7 +19,7 @@
 | [docs/api-contract.md](docs/api-contract.md) | חוזה ה-API |
 | [docs/auth-security-audit.md](docs/auth-security-audit.md) | ביקורת הרשאות: ממצאים, תיקונים ובדיקות חוזרות |
 | [docs/acceptance-report.md](docs/acceptance-report.md) | דוח 12 בדיקות הקבלה |
-| [docs/data-grid.md](docs/data-grid.md) | הוראות וטבלת ראיות ל-Data Grid |
+| [docs/data-grid.md](docs/data-grid.md) | ארבע ראיות Data Grid עם צילומים, והוראות לשחזור |
 | [docs/handoff.md](docs/handoff.md) | מסירה קצרה: מה עובד, מה פתוח |
 
 ## רכיבים
@@ -225,7 +225,6 @@ Notifier (`claude-notifications-go` 1.51.5) נשאר כלי עזר למפתח ו
 
 ## תקלות ידועות ומה לא נבדק
 
-- צילומי Data Grid: טרם צולמו ([docs/data-grid.md](docs/data-grid.md)).
 - `npm audit` בשרת: 4 התראות בחומרה גבוהה בתלויות של Prisma ו-Better Auth (`effect`, `mysql2`). התיקון המוצע מוריד ל-Prisma 6 ולכן לא בוצע. פירוט ב-[docs/auth-security-audit.md](docs/auth-security-audit.md).
 - מצבי טעינה, ריק ושגיאה במסכים קיימים, אבל לא נבדקו בבדיקה אוטומטית.
 - `npm run lint` בלקוח: 5 אזהרות סגנון (`set-state-in-effect`, `only-export-components`), בלי שגיאות.

@@ -88,11 +88,13 @@ from "Outbox" o join "Message" m on m.id = o."messageId"
 order by o.id desc limit 5;
 ```
 
-## טבלת הראיות (למלא אחרי הצילום)
+## טבלת הראיות
+
+צולמו ב-2026-12-22 בתוסף PostgreSQL של Microsoft ל-VS Code (תצוגת Data Grid), מחובר למסד הפיתוח (`localhost:5433`, מסד `helpdesk`; שם המסד מופיע בראש כל צילום). השאילתות נמצאות בתיקייה [datagrid/](datagrid/). הפעולות בוצעו דרך ה-API של המערכת (כניסה, יציאה, שינוי מצב, טיוטה ואישור) ודרך `npm run demo:inbox` ו-worker ה-mock. לא נערכה אף טבלה ישירות. בצילומים אין סיסמאות, גיבובים, tokens או עוגיות; `session_id` הוא מזהה השורה ולא ערך העוגייה.
 
 | # | סביבה | פעולה | מזהה רשומה | צפוי | בפועל | צילום |
 |---|---|---|---|---|---|---|
-| 1 | DEV :5433 | כניסה ויציאה של מנהלת | User id: ___ / Session id: ___ | session נוצר בכניסה ונמחק ביציאה | ___ | `docs/datagrid-1-*.png` |
-| 2 | DEV :5433 | `demo:inbox` ואז "סימון כטופלה" | Ticket id: ___ | open → resolved, version +1, אירוע חדש | ___ | `docs/datagrid-2-*.png` |
-| 3 | DEV :5433 | קליטה חוזרת, סגירה, קליטת תשובה | Ticket id: ___ → ___ | הודעה אחת; פנייה חדשה עם parentTicketId | ___ | `docs/datagrid-3-*.png` |
-| 4 | DEV :5433 | טיוטה, אישור, worker | Outbox id: ___ | בלי Outbox לפני אישור; פריט אחד; sent ומזהה ספק | ___ | `docs/datagrid-4-*.png` |
+| 1 | DEV :5433 | כניסת מנהלת ואז יציאה | המשתמש `admin@example.com` | אין session; אחרי כניסה session תקף; אחרי יציאה נמחק. User ו-Account מקושרים. Verification קיימת וריקה | לפני: `session_id = NULL`. אחרי כניסה: session עם `expiresAt` 2026-12-29 ו-`session_valid = True`. אחרי יציאה: `NULL`. `account_linked = True`, `providerId = credential` | [1a](datagrid/1a-before-login.png), [1b](datagrid/1b-after-login.png), [1c](datagrid/1c-after-logout.png) |
+| 2 | DEV :5433 | "סימון כטופלה" (`PATCH /api/tickets/4/status`) | Ticket 4 | open → resolved, version 1 → 2, אירוע חדש | לפני: `open`, version 1, הודעה 1, אירוע `ticket.created_from_email (system)`. אחרי: `resolved`, version 2, נוסף `ticket.status_changed` | [2a](datagrid/2a-before-status.png), [2b](datagrid/2b-after-status.png) |
+| 3 | DEV :5433 | קליטה חוזרת של `course-login-001`, סגירת פנייה 4, קליטת `course-login-reply-001` | Ticket 4 → Ticket 7 | ההודעה נשמרת פעם אחת; נוצרת פנייה חדשה עם parentTicketId | `course-login-001`: `copies = 1` (פלט הקליטה: `duplicate`). פנייה 4 `closed`; פנייה 7 `open` עם `parentTicketId = 4` | [3](datagrid/3-unique-and-parent.png) |
+| 4 | DEV :5433 | שמירת טיוטה, אישור, הרצת worker | Draft 1, Outbox 1, Message 8 | לפני אישור: טיוטה בלי Outbox. אחרי: פריט אחד `sent` עם מזהה ספק | לפני: Draft 1 לפנייה 6, Outbox ריק. אחרי: Draft ריק, Outbox 1 `sent`, `attempts = 1`, `providerMessageId = mock-…@helpdesk…`, `message_id = 8`. עמודות שנחתכו בצילום נבדקו בשאילתה: ההודעה `outbound`, `externalMessageId` שווה ל-`providerMessageId`, ותוצאת mock אחת | [4a](datagrid/4a-draft-before-approval.png), [4b](datagrid/4b-after-worker.png) |

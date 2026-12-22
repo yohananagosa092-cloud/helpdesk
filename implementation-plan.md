@@ -76,5 +76,5 @@
 - [x] Integration tests (61) and Playwright browser tests (4) with reports and traces on failure
 - [x] Authorization audit with findings, fixes and re-tests (`docs/auth-security-audit.md`)
 - [x] Docker Compose for the databases (dev + test)
-- [ ] Data Grid evidence (4 screenshots): instructions ready, screenshots not taken yet
+- [x] Data Grid evidence: 4 items with screenshots (`docs/data-grid.md`, `docs/datagrid/`)
 - [ ] Dockerfiles and deployment configuration: not built (optional; requirements in README.md)

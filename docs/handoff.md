@@ -37,7 +37,6 @@
 
 ## פתוח להמשך
 
-- צילומי Data Grid ([data-grid.md](data-grid.md)).
 - ספק דואר אמיתי: מימוש נוסף של `OutboundEmailAdapter` ב-`server/src/services/mail.ts`, ו-webhook לקליטה במקום ה-fixtures.
 - מודל AI אמיתי: מימוש `AIProvider` נוסף ב-`server/src/services/ai.ts`. הוולידציה וה-timeout כבר נמצאים ב-`AiService`, ונשארים גם לספק אמיתי.
 - הגבלת קצב כניסות ו-HTTPS לפני פריסה ([auth-security-audit.md](auth-security-audit.md)).
