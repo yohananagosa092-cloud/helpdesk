@@ -44,7 +44,6 @@
 
 ## נשאר פתוח
 
-- **Snyk לא הורץ:** ה-CLI לא מותקן ב-PATH של המחשב, ושרת ה-MCP של Snyk לא התחבר בזמן העבודה.
 - **`npm audit` בשרת:** 4 התראות בחומרה גבוהה (`effect`, `mysql2`). הן נכנסות דרך `prisma` ו-`better-auth` (`npm ls mysql2 effect`), לא דרך הקוד שלנו. הפרויקט עובד מול PostgreSQL בלבד. התיקון המוצע (`--force`) מוריד ל-Prisma 6, שינוי שובר, ולכן לא בוצע.
 - **הגבלת קצב כניסות:** לא הוגדרה במפורש. ב-Better Auth 1.7.31 ברירת המחדל היא `enabled: options.rateLimit?.enabled ?? isProduction`, כלומר הגבלה רק בסביבת production. לפני פריסה צריך לבדוק אותה.
 - **HTTPS:** מקומית העוגייה לא מסומנת `Secure`. בפריסה צריך HTTPS, `BETTER_AUTH_URL` ו-`CLIENT_ORIGIN` בכתובת https, וסוד נפרד.

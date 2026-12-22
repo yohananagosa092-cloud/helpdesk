@@ -226,7 +226,6 @@ Notifier (`claude-notifications-go` 1.51.5) נשאר כלי עזר למפתח ו
 ## תקלות ידועות ומה לא נבדק
 
 - צילומי Data Grid: טרם צולמו ([docs/data-grid.md](docs/data-grid.md)).
-- Snyk לא הורץ, כי הכלי לא זמין במחשב הפיתוח.
 - `npm audit` בשרת: 4 התראות בחומרה גבוהה בתלויות של Prisma ו-Better Auth (`effect`, `mysql2`). התיקון המוצע מוריד ל-Prisma 6 ולכן לא בוצע. פירוט ב-[docs/auth-security-audit.md](docs/auth-security-audit.md).
 - מצבי טעינה, ריק ושגיאה במסכים קיימים, אבל לא נבדקו בבדיקה אוטומטית.
 - `npm run lint` בלקוח: 5 אזהרות סגנון (`set-state-in-effect`, `only-export-components`), בלי שגיאות.
