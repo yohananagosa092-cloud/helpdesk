@@ -36,3 +36,75 @@ model Ticket {
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
 }
+
+// ===== מטלה 2, שלב 1: הזדהות (Better Auth) =====
+// ארבע הטבלאות בשמות ש-Better Auth מצפה להם: User, Session, Account, Verification
+
+/// שני התפקידים היחידים במערכת: מנהל ונציג תמיכה
+enum UserRole {
+  admin
+  agent
+}
+
+/// משתמש צוות (מנהל או נציג). לקוחות לא מקבלים חשבון, הם פונים בדוא"ל
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  // התפקיד נקבע רק בשרת (seed או מסך ניהול), לעולם לא מהטופס של הלקוח
+  role          UserRole  @default(agent)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+}
+
+/// התחברות פעילה שנשמרת במסד (database session). העוגייה מחזיקה רק את ה-token
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  // מחיקת משתמש מוחקת גם את ההתחברויות שלו, כדי שההרשאות לא יישארו פעילות
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// חשבון התחברות של משתמש. אצלנו: providerId = credential, והסיסמה שמורה כגיבוב (hash)
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+/// טבלת אימות של Better Auth (קודים זמניים). במטלה היא נשארת ריקה, אבל חייבת להתקיים
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}

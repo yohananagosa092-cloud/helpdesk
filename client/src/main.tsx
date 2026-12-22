@@ -3,12 +3,15 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
+import { AuthProvider } from './auth/AuthContext'
 
-// נקודת הכניסה של הלקוח: עוטפים את האפליקציה ב-BrowserRouter כדי שהניתוב יעבוד
+// נקודת הכניסה של הלקוח: BrowserRouter לניתוב, ו-AuthProvider כדי שכל מסך יידע מי מחובר
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )
